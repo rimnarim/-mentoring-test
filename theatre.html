@@ -1,0 +1,4407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151824">
+
+<title>NARIM — The Story of Me</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   01. 기본 디자인 및 컬러
+========================================= */
+
+:root {
+    --black: #151824;
+    --deep: #10121c;
+    --surface: #202330;
+
+    --red: #781c32;
+    --gold: #d6b17b;
+    --ivory: #f0e3cb;
+    --rose: #aa777e;
+    --muted: #bcb5bd;
+
+    --display: Georgia, "Noto Serif KR", serif;
+    --english: Georgia, serif;
+    --serif: "Noto Serif KR", serif;
+    --sans: "Noto Sans KR", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--deep);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--deep);
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--deep);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #776047;
+}
+
+section {
+    position: relative;
+    padding: 120px 7%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-family: var(--english);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: var(--display);
+    font-size: clamp(35px, 5vw, 67px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 20px 0 25px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 600px;
+    word-break: keep-all;
+}
+
+.gold-line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px 0;
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--gold);
+}
+
+.ornament::before,
+.ornament::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+    );
+}
+
+.ornament::after {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   02. 벨벳 커튼 인트로
+========================================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: transparent;
+
+    transition: visibility 0s 1.5s;
+}
+
+.curtain {
+    position: absolute;
+    top: 0;
+
+    width: 51%;
+    height: 100%;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0005,
+            transparent 45%,
+            #0005
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #270610 0%,
+            #4d0c1d 4%,
+            #9e3049 8%,
+            #591123 12%,
+            #22060d 16%
+        );
+
+    box-shadow:
+        inset 0 0 80px #0005,
+        0 0 40px #0008;
+
+    transition:
+        transform 1.4s
+        cubic-bezier(.7, 0, .2, 1);
+}
+
+.curtain-left {
+    left: 0;
+    transform-origin: left;
+}
+
+.curtain-right {
+    right: 0;
+    transform-origin: right;
+}
+
+.curtain::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 14px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #c29b58 0px,
+            #755021 2px,
+            #e0bf80 4px
+        );
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(85%, 620px);
+    padding: 60px 25px;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse,
+        #140510e6,
+        transparent 75%
+    );
+
+    transition:
+        opacity .45s,
+        transform .6s;
+
+    animation: introAppear 1s ease both;
+}
+
+.small-title {
+    font-family: var(--english);
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.intro-content h1 {
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: clamp(45px, 10vw, 100px);
+    font-weight: 400;
+
+    line-height: 1.2;
+    letter-spacing: 5px;
+    margin: 18px 0;
+
+    text-shadow: 0 5px 30px #000;
+}
+
+.intro-subtitle {
+    font-family: var(--english);
+    font-size: 26px;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.intro-content p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+.theatre-button {
+    position: relative;
+    display: inline-block;
+
+    background: #15131ecc;
+    color: var(--gold);
+
+    border: 1px solid #d6b17b90;
+
+    padding: 15px 28px;
+
+    font-family: var(--english);
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    transition:
+        background .3s,
+        color .3s,
+        box-shadow .3s;
+}
+
+.theatre-button::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid currentColor;
+    opacity: .25;
+    pointer-events: none;
+}
+
+.theatre-button:hover {
+    background: var(--gold);
+    color: var(--deep);
+    box-shadow: 0 0 25px #d6b17b30;
+}
+
+.intro-content .theatre-button {
+    margin-top: 35px;
+}
+
+#intro.open {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#intro.open .curtain-left {
+    transform: translateX(-105%);
+}
+
+#intro.open .curtain-right {
+    transform: translateX(105%);
+}
+
+#intro.open .intro-content {
+    opacity: 0;
+    transform: scale(.95);
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   03. 상단 내비게이션
+========================================= */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gold);
+    z-index: 101;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 76px;
+
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 100;
+
+    background: rgba(21, 19, 30, .92);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid #d6b17b45;
+}
+
+.logo {
+    font-family: var(--display);
+    color: var(--gold);
+    font-size: 23px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    font-size: 11px;
+    vertical-align: top;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--muted);
+    font-family: var(--english);
+    font-size: 13px;
+    letter-spacing: .5px;
+
+    transition: color .25s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold);
+}
+
+.show-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--gold);
+    font-family: var(--english);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.status-light {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--gold);
+
+    box-shadow: 0 0 12px var(--gold);
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+.menu-button {
+    display: none;
+
+    background: transparent;
+    color: var(--gold);
+
+    border: 1px solid var(--gold);
+
+    padding: 7px 13px;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   04. PROLOGUE — 극장 메인 무대
+========================================= */
+
+#hero {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+
+    padding: 120px 8% 80px;
+
+    --mx: 50%;
+    --my: 35%;
+
+    background:
+        radial-gradient(
+            ellipse at var(--mx) var(--my),
+            #d6b17b28,
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 50% 0%,
+            #403b4660,
+            transparent 65%
+        ),
+        var(--black);
+}
+
+/* 무대 배경의 작은 패턴 */
+
+.stage-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .045;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            #d6b17b 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #d6b17b 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+
+    mask-image: linear-gradient(
+        transparent,
+        black
+    );
+}
+
+/* 무대 조명 */
+
+.spotlight {
+    position: absolute;
+    top: -100px;
+
+    width: 45%;
+    height: 100%;
+
+    background: linear-gradient(
+        #f0d7aa20,
+        transparent 90%
+    );
+
+    clip-path: polygon(
+        48% 0,
+        52% 0,
+        100% 100%,
+        0 100%
+    );
+
+    filter: blur(8px);
+    pointer-events: none;
+    transform-origin: top;
+}
+
+.spotlight-left {
+    left: 0;
+    transform: rotate(-19deg);
+}
+
+.spotlight-right {
+    right: 0;
+    transform: rotate(19deg);
+}
+
+
+/* 샤롯데씨어터 스타일의 기둥 */
+
+.stage-column {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    width: clamp(18px, 5vw, 80px);
+
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            #75624b,
+            #d9c09a 20%,
+            #9c8464 35%,
+            #e5ceab 50%,
+            #9c8464 70%,
+            #c9af89 85%,
+            #75624b
+        );
+
+    border-left: 3px solid #8e7657;
+    border-right: 3px solid #8e7657;
+
+    box-shadow: 0 0 35px #0007;
+}
+
+.stage-column.left {
+    left: 0;
+}
+
+.stage-column.right {
+    right: 0;
+}
+
+.stage-column::before,
+.stage-column::after {
+    content: "";
+
+    position: absolute;
+    left: -3px;
+    right: -3px;
+
+    height: 15px;
+
+    background: linear-gradient(
+        #dec59e,
+        #8a7051,
+        #c7aa80
+    );
+}
+
+.stage-column::before {
+    top: 76px;
+}
+
+.stage-column::after {
+    bottom: 0;
+}
+
+
+/* 아치형 메인 포스터 */
+
+.poster-frame {
+    position: relative;
+    z-index: 3;
+
+    width: min(100%, 1000px);
+
+    padding: 85px 35px 60px;
+
+    border: 1px solid #d6b17b90;
+
+    border-radius:
+        48% 48% 0 0 /
+        22% 22% 0 0;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #d6b17b08,
+        transparent 70%
+    );
+
+    box-shadow:
+        0 0 50px #d6b17b08,
+        inset 0 0 50px #d6b17b08;
+}
+
+.poster-frame::before {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid #d6b17b40;
+    border-radius: inherit;
+
+    pointer-events: none;
+}
+
+.hero-pretitle {
+    color: var(--gold);
+    font-family: var(--english);
+    font-size: clamp(9px, 1.3vw, 13px);
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+}
+
+.hero-script {
+    font-family: var(--english);
+    font-size: clamp(29px, 5vw, 55px);
+    font-style: italic;
+
+    color: var(--ivory);
+
+    margin-top: 15px;
+
+    line-height: 1.2;
+}
+
+.hero-name {
+    font-family: var(--display);
+    font-size: clamp(55px, 12vw, 145px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: .045em;
+
+    background: linear-gradient(
+        180deg,
+        #fff1d1,
+        #d6b17b 60%,
+        #a8814b
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 8px 30px #0008);
+}
+
+.act-number {
+    font-family: var(--english);
+    font-size: 17px;
+    letter-spacing: 10px;
+    color: var(--gold);
+
+    margin: 15px 0 25px;
+}
+
+.hero-korean {
+    font-family: var(--serif);
+    font-size: clamp(15px, 2vw, 23px);
+
+    margin: 24px 0 8px;
+}
+
+.hero-english {
+    color: var(--muted);
+    font-family: var(--english);
+    font-size: clamp(13px, 2vw, 20px);
+    font-style: italic;
+}
+
+.hero-actions {
+    margin-top: 35px;
+}
+
+.poster-credit {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+
+    margin-top: 40px;
+
+    font-family: var(--english);
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+
+/* 무대의 황금빛 입자 */
+
+#particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+
+    border-radius: 50%;
+    background: var(--gold);
+
+    opacity: .4;
+
+    pointer-events: none;
+
+    box-shadow: 0 0 5px #d6b17b60;
+
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    20%, 80% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   05. ACT I — 인물 소개
+========================================= */
+
+#about {
+    background:
+        radial-gradient(
+            ellipse at 15% 30%,
+            #d6b17b0b,
+            transparent 50%
+        ),
+        var(--black);
+}
+
+.about-heading {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+
+    gap: 70px;
+
+    align-items: center;
+
+    margin-bottom: 65px;
+}
+
+.about-quote {
+    border-left: 1px solid var(--gold);
+
+    padding-left: 30px;
+
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 2.2;
+
+    word-break: keep-all;
+}
+
+.poster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+.character-poster {
+    position: relative;
+
+    min-height: 435px;
+
+    padding: 30px 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    border: 1px solid #d6b17b65;
+
+    box-shadow:
+        0 10px 30px #0004,
+        inset 0 0 30px #0002;
+
+    transition:
+        transform .4s,
+        border-color .4s,
+        box-shadow .4s;
+}
+
+.character-poster::before {
+    content: "";
+
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid #d6b17b30;
+
+    pointer-events: none;
+}
+
+.character-poster:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+
+    box-shadow:
+        0 15px 45px #0005,
+        0 0 20px #d6b17b10;
+}
+
+.poster-one {
+    background: linear-gradient(
+        160deg,
+        #30384b,
+        #161a26
+    );
+}
+
+.poster-two {
+    background: linear-gradient(
+        160deg,
+        #572536,
+        #1c1520
+    );
+}
+
+.poster-three {
+    background: linear-gradient(
+        160deg,
+        #514536,
+        #191922
+    );
+}
+
+.poster-index {
+    color: var(--gold);
+    font-family: var(--english);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.poster-art {
+    height: 160px;
+    display: grid;
+    place-items: center;
+
+    transition: transform .5s;
+}
+
+.character-poster:hover .poster-art {
+    transform: scale(1.08);
+}
+
+.poster-art svg {
+    width: 145px;
+    height: 145px;
+
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1;
+}
+
+.poster-art svg .filled {
+    fill: var(--gold);
+    stroke: none;
+}
+
+.character-poster h3 {
+    font-family: var(--english);
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.2;
+}
+
+.character-poster h4 {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--gold);
+
+    margin: 14px 0;
+}
+
+.character-poster p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+
+    word-break: keep-all;
+}
+
+
+/* =========================================
+   06. ACT II — 공연 프로그램북
+========================================= */
+
+#interests {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #d6b17b0d,
+            transparent 65%
+        ),
+        var(--deep);
+
+    border-block: 1px solid #d6b17b22;
+}
+
+.program-header {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.program-header .section-description {
+    margin: auto;
+}
+
+.program-book {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+
+    min-height: 490px;
+
+    background: var(--ivory);
+    color: var(--black);
+
+    border: 3px solid #ac8b57;
+    border-radius: 3px 8px 8px 3px;
+
+    box-shadow:
+        0 25px 70px #0006,
+        0 0 0 5px #292633,
+        0 0 0 6px #d6b17b55;
+}
+
+.book-left {
+    padding: 40px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #6c4a2b04 4px
+        ),
+        #e4d3b3;
+
+    box-shadow:
+        inset -16px 0 25px -25px #392514;
+}
+
+.book-label {
+    color: var(--red);
+
+    font-family: var(--english);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.book-left h3 {
+    font-family: var(--display);
+    font-size: 29px;
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.4;
+    margin: 15px 0 28px;
+}
+
+.scene-tabs {
+    display: flex;
+    flex-direction: column;
+}
+
+.scene-button {
+    display: flex;
+    align-items: center;
+
+    text-align: left;
+
+    width: 100%;
+    gap: 17px;
+
+    border: none;
+    border-bottom: 1px solid #781c3225;
+
+    background: transparent;
+    color: var(--black);
+
+    padding: 15px 10px;
+
+    transition:
+        background .25s,
+        color .25s;
+}
+
+.scene-button:hover {
+    background: #781c3210;
+}
+
+.scene-button.active {
+    background: var(--red);
+    color: var(--ivory);
+}
+
+.scene-no {
+    font-family: var(--english);
+    font-size: 17px;
+    font-style: italic;
+}
+
+.scene-label {
+    flex: 1;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.scene-arrow {
+    font-size: 16px;
+}
+
+.book-right {
+    position: relative;
+
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 100%,
+            #c5a77e30,
+            transparent 60%
+        ),
+        var(--ivory);
+}
+
+.book-right::after {
+    content: "";
+
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid #ad875050;
+
+    pointer-events: none;
+}
+
+.scene-symbol {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    line-height: 1.2;
+
+    color: var(--red);
+
+    margin-bottom: 25px;
+}
+
+#scene-category {
+    color: var(--red);
+    font-family: var(--english);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#scene-title {
+    font-family: var(--english);
+    font-size: clamp(30px, 4.5vw, 53px);
+
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.15;
+
+    margin: 15px 0 22px;
+}
+
+#scene-description {
+    font-size: 14px;
+    line-height: 2.2;
+
+    color: #624a48;
+
+    word-break: keep-all;
+}
+
+.scene-question {
+    margin-top: 30px;
+    padding-top: 22px;
+
+    border-top: 1px solid #781c3230;
+
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--red);
+
+    word-break: keep-all;
+}
+
+.page-number {
+    position: absolute;
+    right: 28px;
+    bottom: 22px;
+
+    font-family: var(--english);
+    font-size: 12px;
+
+    color: #9b7966;
+}
+
+.page-turn {
+    animation: pageTurn .45s ease both;
+}
+
+@keyframes pageTurn {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================
+   07. INTERMISSION — 가치관
+========================================= */
+
+#philosophy {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #d6b17b24,
+            transparent 65%
+        ),
+        #191a29;
+
+    text-align: center;
+
+    padding: 150px 7%;
+}
+
+.script-frame {
+    position: relative;
+
+    max-width: 900px;
+
+    margin: auto;
+    padding: 60px 40px;
+
+    border: 1px solid #d6b17b70;
+
+    background: #15182470;
+
+    box-shadow: 0 20px 65px #0004;
+}
+
+.script-frame::before {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid #d6b17b25;
+
+    pointer-events: none;
+}
+
+.quote-mark {
+    font-family: var(--english);
+    font-size: 100px;
+
+    height: 70px;
+    line-height: 1;
+
+    color: var(--gold);
+    opacity: .6;
+
+    margin-top: 20px;
+}
+
+.main-quote {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3.2vw, 36px);
+    font-weight: 600;
+
+    line-height: 1.9;
+    word-break: keep-all;
+
+    margin: 25px 0;
+}
+
+.main-quote em {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.philosophy-text {
+    max-width: 590px;
+
+    margin: 25px auto;
+
+    color: #d8cbd0;
+
+    font-size: 14px;
+    line-height: 2.3;
+
+    word-break: keep-all;
+}
+
+.signature {
+    font-family: var(--english);
+    font-size: 33px;
+    font-style: italic;
+
+    color: var(--gold);
+
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   08. ACT III — 공연 티켓 아카이브
+========================================= */
+
+#archive {
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            #d6b17b0d,
+            transparent 50%
+        ),
+        var(--black);
+}
+
+.archive-header {
+    margin-bottom: 55px;
+}
+
+.ticket-list {
+    display: grid;
+    gap: 24px;
+}
+
+.ticket {
+    width: 100%;
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 110px 1fr 145px;
+
+    align-items: stretch;
+
+    text-align: left;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #79532907 4px
+        ),
+        #efdfbe;
+
+    color: var(--black);
+
+    border: 1px solid #ad8750;
+
+    box-shadow: 0 5px 20px #0003;
+
+    transition:
+        transform .3s,
+        box-shadow .3s,
+        background .3s;
+}
+
+.ticket:hover {
+    transform: translateY(-4px);
+
+    background: #f5e8ce;
+
+    box-shadow: 0 10px 35px #0005;
+}
+
+.ticket-number {
+    display: grid;
+    place-content: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        150deg,
+        #8e3048,
+        #59162b
+    );
+
+    color: var(--ivory);
+
+    padding: 25px 10px;
+}
+
+.ticket-number small {
+    font-family: var(--english);
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+.ticket-number strong {
+    font-family: var(--english);
+    font-size: 44px;
+    font-weight: 400;
+
+    line-height: 1.3;
+}
+
+.ticket-body {
+    min-width: 0;
+    padding: 25px 30px;
+}
+
+.ticket-category {
+    font-family: var(--english);
+    font-size: 10px;
+
+    letter-spacing: 2px;
+    font-weight: 700;
+
+    color: var(--red);
+}
+
+.ticket-body h3 {
+    font-family: var(--english);
+    font-size: 31px;
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.3;
+
+    margin: 8px 0;
+}
+
+.ticket-body p {
+    font-size: 13px;
+    color: #71534e;
+}
+
+.ticket-stub {
+    position: relative;
+
+    border-left: 1px dashed #781c3270;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    gap: 10px;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: var(--black);
+
+    left: -10px;
+}
+
+.ticket-stub::before {
+    top: -10px;
+}
+
+.ticket-stub::after {
+    bottom: -10px;
+}
+
+.barcode {
+    width: 70px;
+    height: 30px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #3b2326 0px,
+        #3b2326 2px,
+        transparent 2px,
+        transparent 4px,
+        #3b2326 4px,
+        #3b2326 5px,
+        transparent 5px,
+        transparent 9px
+    );
+}
+
+.ticket-stub span {
+    color: var(--red);
+
+    font-family: var(--english);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   09. 프로젝트 상세 팝업
+========================================= */
+
+dialog {
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+
+    width: min(90%, 680px);
+    max-height: 85vh;
+
+    padding: 0;
+
+    border: 2px solid #ad8750;
+
+    background: #efdfbe;
+    color: var(--black);
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 100px #0008;
+}
+
+dialog::backdrop {
+    background: #10121cdd;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+
+    padding: 45px;
+    margin: 8px;
+
+    border: 1px solid #781c3230;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    background: transparent;
+    color: var(--red);
+
+    border: none;
+
+    font-size: 30px;
+    line-height: 1;
+}
+
+.modal-category {
+    font-family: var(--english);
+
+    color: var(--red);
+
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+
+    padding-right: 20px;
+}
+
+#modal-title {
+    font-family: var(--english);
+    font-size: 42px;
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    margin: 15px 0 25px;
+}
+
+#modal-body {
+    color: #624a48;
+    font-size: 14px;
+    line-height: 2.2;
+
+    word-break: keep-all;
+}
+
+#modal-lesson {
+    font-family: var(--serif);
+    font-size: 15px;
+
+    color: var(--red);
+
+    border-top: 1px solid #781c3230;
+
+    padding-top: 23px;
+    margin-top: 25px;
+
+    line-height: 2;
+}
+
+
+/* =========================================
+   10. FINALE — 마지막 무대
+========================================= */
+
+#finale {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 750px;
+
+    display: grid;
+    place-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 10%,
+            #d6b17b20,
+            transparent 65%
+        ),
+        var(--deep);
+}
+
+.finale-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 900px;
+}
+
+.finale-title {
+    font-family: var(--display);
+
+    font-size: clamp(40px, 8vw, 100px);
+
+    font-weight: 400;
+    font-style: italic;
+
+    color: var(--gold);
+
+    line-height: 1.2;
+
+    margin: 25px 0;
+}
+
+.finale-italic {
+    font-family: var(--english);
+    font-size: clamp(20px, 3vw, 36px);
+    font-style: italic;
+
+    margin-top: 15px;
+}
+
+.finale-text {
+    max-width: 520px;
+
+    margin: 30px auto;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2.2;
+
+    word-break: keep-all;
+}
+
+.finale-credits {
+    font-family: var(--english);
+
+    color: var(--muted);
+
+    margin: 45px 0;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    line-height: 2.5;
+}
+
+.finale-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+#encore-message {
+    min-height: 50px;
+
+    margin-top: 25px;
+
+    color: var(--gold);
+
+    font-family: var(--serif);
+    font-size: 15px;
+}
+
+
+/* 앙코르 꽃가루 */
+
+.confetti {
+    position: fixed;
+    z-index: 999;
+
+    pointer-events: none;
+
+    width: 6px;
+    height: 12px;
+
+    animation: confettiFall 2.7s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    from {
+        transform:
+            translateY(-50px)
+            rotate(0);
+
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate(var(--drift), 105vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   11. 극장 밖으로 돌아가기
+========================================= */
+
+.exit-theatre {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+
+    z-index: 90;
+
+    background: #15131eea;
+
+    color: var(--gold);
+
+    border: 1px solid #d6b17b65;
+
+    padding: 12px 18px;
+
+    font-family: var(--sans);
+    font-size: 12px;
+
+    box-shadow: 0 5px 20px #0003;
+
+    transition:
+        background .3s,
+        color .3s;
+}
+
+.exit-theatre:hover {
+    background: var(--gold);
+    color: var(--deep);
+}
+
+
+/* =========================================
+   12. 푸터
+========================================= */
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 25px 6% 85px;
+
+    background: var(--deep);
+
+    border-top: 1px solid #d6b17b40;
+
+    color: var(--muted);
+
+    font-family: var(--english);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   13. 스크롤 애니메이션
+========================================= */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s
+        cubic-bezier(.2,.7,.2,1);
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 {
+    transition-delay: .12s !important;
+}
+
+.delay-2 {
+    transition-delay: .24s !important;
+}
+
+
+/* =========================================
+   14. 태블릿 반응형 디자인
+========================================= */
+
+@media (max-width: 900px) {
+
+    section {
+        padding: 90px 6%;
+    }
+
+    .show-status {
+        display: none;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .about-heading {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .poster-grid {
+        gap: 14px;
+    }
+
+    .character-poster {
+        padding: 25px 20px;
+        min-height: 400px;
+    }
+
+    .character-poster h3 {
+        font-size: 25px;
+    }
+
+    .book-left,
+    .book-right {
+        padding: 32px;
+    }
+
+}
+
+
+/* =========================================
+   15. 모바일 반응형 디자인
+========================================= */
+
+@media (max-width: 650px) {
+
+    header {
+        height: 65px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+
+        position: absolute;
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 25px;
+
+        background: var(--deep);
+
+        border-bottom: 1px solid var(--gold);
+    }
+
+    nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav a {
+        padding: 8px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    #hero {
+        padding: 105px 7% 55px;
+    }
+
+    .stage-column {
+        width: 12px;
+    }
+
+    .poster-frame {
+        padding: 65px 15px 40px;
+
+        border-radius:
+            48% 48% 0 0 /
+            13% 13% 0 0;
+    }
+
+    .hero-pretitle {
+        letter-spacing: 2px;
+        font-size: 8px;
+    }
+
+    .hero-name {
+        font-size: clamp(40px, 13vw, 85px);
+    }
+
+    .poster-credit {
+        font-size: 8px;
+        gap: 8px;
+    }
+
+    .poster-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .character-poster {
+        min-height: 360px;
+        padding: 30px;
+    }
+
+    .program-book {
+        grid-template-columns: 1fr;
+    }
+
+    .book-left {
+        padding: 30px 20px;
+        box-shadow: none;
+    }
+
+    .book-right {
+        min-height: 350px;
+        padding: 35px 26px 50px;
+    }
+
+    .scene-symbol {
+        font-size: 50px;
+    }
+
+    .scene-button {
+        padding: 13px 8px;
+    }
+
+    #philosophy {
+        padding: 90px 6%;
+    }
+
+    .script-frame {
+        padding: 40px 20px;
+    }
+
+    .ticket {
+        grid-template-columns: 55px 1fr 65px;
+    }
+
+    .ticket-number strong {
+        font-size: 30px;
+    }
+
+    .ticket-number small {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .ticket-body {
+        padding: 20px 13px;
+    }
+
+    .ticket-body h3 {
+        font-size: 22px;
+    }
+
+    .ticket-body p {
+        font-size: 11px;
+    }
+
+    .ticket-category {
+        letter-spacing: 1px;
+        font-size: 9px;
+    }
+
+    .ticket-stub {
+        padding: 5px;
+    }
+
+    .barcode {
+        width: 36px;
+        height: 24px;
+    }
+
+    .ticket-stub span {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+        width: 14px;
+        height: 14px;
+        left: -7px;
+    }
+
+    .ticket-stub::before {
+        top: -7px;
+    }
+
+    .ticket-stub::after {
+        bottom: -7px;
+    }
+
+    .modal-content {
+        padding: 35px 23px;
+    }
+
+    #modal-title {
+        font-size: 32px;
+    }
+
+    #finale {
+        min-height: 600px;
+    }
+
+    .theatre-button {
+        font-size: 11px;
+        padding: 13px 20px;
+    }
+
+    .exit-theatre {
+        bottom: 12px;
+        right: 12px;
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   16. 접근성 — 애니메이션 감소 설정
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .particle,
+    .confetti {
+        display: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ======================================
+     공연 시작 — 벨벳 커튼
+====================================== -->
+
+<div id="intro"
+     role="dialog"
+     aria-modal="true"
+     aria-label="공연 시작">
+
+    <div class="curtain curtain-left"></div>
+
+    <div class="curtain curtain-right"></div>
+
+    <div class="intro-content">
+
+        <div class="small-title">
+            AN ORIGINAL PRODUCTION
+        </div>
+
+        <h1>NARIM</h1>
+
+        <div class="intro-subtitle">
+            The Story of Me
+        </div>
+
+        <div class="ornament">✦</div>
+
+        <p>
+            지금부터, 나라는 이야기가 시작됩니다.
+        </p>
+
+        <button id="enter-button"
+                class="theatre-button">
+
+            ENTER THE THEATRE
+
+        </button>
+
+    </div>
+
+</div>
+
+<noscript>
+    <style>
+        #intro {
+            display: none;
+        }
+    </style>
+</noscript>
+
+
+<!-- ======================================
+     홈페이지 전체 영역
+====================================== -->
+
+<div id="website">
+
+<div class="progress-bar" id="progress"></div>
+
+
+<!-- 상단 내비게이션 -->
+
+<header>
+
+    <a href="#hero" class="logo">
+        NARIM<span>✦</span>
+    </a>
+
+    <nav id="navigation"
+         aria-label="공연 목차">
+
+        <a href="#hero" class="active">
+            Prologue
+        </a>
+
+        <a href="#about">
+            Act I
+        </a>
+
+        <a href="#interests">
+            Act II
+        </a>
+
+        <a href="#philosophy">
+            Intermission
+        </a>
+
+        <a href="#archive">
+            Act III
+        </a>
+
+        <a href="#finale">
+            Finale
+        </a>
+
+    </nav>
+
+    <div class="show-status">
+
+        <span class="status-light"></span>
+
+        NOW SHOWING
+
+    </div>
+
+    <button class="menu-button"
+            id="menu-button"
+            aria-expanded="false"
+            aria-controls="navigation">
+
+        MENU
+
+    </button>
+
+</header>
+
+
+<main>
+
+<!-- ======================================
+     PROLOGUE — 메인 화면
+====================================== -->
+
+<section id="hero">
+
+    <div class="stage-grid"></div>
+
+    <div class="spotlight spotlight-left"></div>
+
+    <div class="spotlight spotlight-right"></div>
+
+    <div class="stage-column left"></div>
+
+    <div class="stage-column right"></div>
+
+    <div id="particles"
+         aria-hidden="true">
+    </div>
+
+    <div class="poster-frame">
+
+        <div class="hero-pretitle">
+
+            A LIFE · A DREAM · AN ORIGINAL STORY
+
+        </div>
+
+        <div class="ornament">✦</div>
+
+        <div class="hero-script">
+
+            The story of
+
+        </div>
+
+        <h1 class="hero-name">
+
+            NARIM
+
+        </h1>
+
+        <div class="act-number">
+
+            ACT I
+
+        </div>
+
+        <div class="ornament">✧</div>
+
+        <p class="hero-korean">
+
+            아직 끝나지 않은 나의 이야기
+
+        </p>
+
+        <p class="hero-english">
+
+            A life in rehearsal, a story in motion.
+
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#about"
+               class="theatre-button">
+
+                DISCOVER THE STORY ↓
+
+            </a>
+
+        </div>
+
+        <div class="poster-credit">
+
+            <span>WRITTEN BY NARIM</span>
+
+            <span>DIRECTED BY CURIOSITY</span>
+
+            <span>STARRING MYSELF</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     ACT I — 나의 사고방식
+====================================== -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="about-heading reveal">
+
+            <div>
+
+                <div class="eyebrow">
+
+                    Act I · The Character
+
+                </div>
+
+                <h2 class="section-title">
+
+                    Meet the<br>
+                    Protagonist.
+
+                </h2>
+
+                <div class="gold-line"></div>
+
+                <p class="section-description">
+
+                    기술을 배우고, 사람을 이해하고,
+                    예술에서 새로운 영감을 발견하는 사람.
+                    하나의 단어로 정의되기보다
+                    여러 가능성을 탐색하고 있습니다.
+
+                </p>
+
+            </div>
+
+            <div class="about-quote">
+
+                나는 아직 내가 어떤 사람이 될지 모른다.
+
+                <br><br>
+
+                그래서 더 많은 것을 배우고,
+                더 많은 장면을 경험하고 싶다.
+
+            </div>
+
+        </div>
+
+
+        <div class="poster-grid">
+
+            <!-- 인물 포스터 01 -->
+
+            <article class="character-poster
+                            poster-one reveal">
+
+                <div class="poster-index">
+
+                    CHARACTER NO. 01
+
+                </div>
+
+                <div class="poster-art">
+
+                    <svg viewBox="0 0 160 160"
+                         aria-hidden="true">
+
+                        <circle cx="80" cy="80"
+                                r="65"
+                                stroke-dasharray="2 6"/>
+
+                        <circle cx="80" cy="80" r="46"/>
+
+                        <circle cx="80" cy="80" r="28"/>
+
+                        <ellipse cx="80" cy="80"
+                                 rx="65" ry="25"
+                                 transform="rotate(-35 80 80)"/>
+
+                        <ellipse cx="80" cy="80"
+                                 rx="65" ry="25"
+                                 transform="rotate(35 80 80)"/>
+
+                        <circle class="filled"
+                                cx="80" cy="80" r="5"/>
+
+                        <circle class="filled"
+                                cx="127" cy="43" r="4"/>
+
+                        <circle class="filled"
+                                cx="29" cy="108" r="3"/>
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>The Explorer</h3>
+
+                    <h4>질문하는 탐구자</h4>
+
+                    <p>
+
+                        답을 외우기보다 원리를 이해하고,
+                        당연해 보이는 것에도
+                        왜 그런지 질문하는 사람.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 인물 포스터 02 -->
+
+            <article class="character-poster
+                            poster-two reveal delay-1">
+
+                <div class="poster-index">
+
+                    CHARACTER NO. 02
+
+                </div>
+
+                <div class="poster-art">
+
+                    <svg viewBox="0 0 160 160"
+                         aria-hidden="true">
+
+                        <circle cx="61" cy="80" r="44"/>
+
+                        <circle cx="99" cy="80" r="44"/>
+
+                        <path d="M80 15 V145"
+                              stroke-dasharray="3 5"/>
+
+                        <path d="M15 80 H145"
+                              stroke-dasharray="3 5"/>
+
+                        <path d="M80 49
+                                 L88 72
+                                 L111 80
+                                 L88 88
+                                 L80 111
+                                 L72 88
+                                 L49 80
+                                 L72 72 Z"
+                              class="filled"/>
+
+                        <circle cx="80" cy="80"
+                                r="68"
+                                stroke-dasharray="1 7"/>
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>The Connector</h3>
+
+                    <h4>경계를 연결하는 사람</h4>
+
+                    <p>
+
+                        기술과 인간, 논리와 감성,
+                        창작과 공학 사이에서
+                        새로운 연결을 발견하고 싶다.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 인물 포스터 03 -->
+
+            <article class="character-poster
+                            poster-three reveal delay-2">
+
+                <div class="poster-index">
+
+                    CHARACTER NO. 03
+
+                </div>
+
+                <div class="poster-art">
+
+                    <svg viewBox="0 0 160 160"
+                         aria-hidden="true">
+
+                        <path d="M25 145 V70
+                                 Q80 -25 135 70
+                                 V145 Z"/>
+
+                        <path d="M39 145 V74
+                                 Q80 0 121 74
+                                 V145 Z"/>
+
+                        <path d="M55 145 V80
+                                 Q80 30 105 80
+                                 V145 Z"/>
+
+                        <path d="M80 70
+                                 L84 86
+                                 L100 90
+                                 L84 94
+                                 L80 110
+                                 L76 94
+                                 L60 90
+                                 L76 86 Z"
+                              class="filled"/>
+
+                        <path d="M80 111 V145"
+                              stroke-dasharray="3 5"/>
+
+                        <path d="M10 145 H150"/>
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>The Becoming</h3>
+
+                    <h4>계속 만들어지는 사람</h4>
+
+                    <p>
+
+                        정해진 하나의 꿈보다
+                        경험을 통해 발견하고 성장하며,
+                        나만의 방향을 만들어 가는 사람.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     ACT II — 관심사 프로그램북
+====================================== -->
+
+<section id="interests">
+
+    <div class="container">
+
+        <div class="program-header reveal">
+
+            <div class="eyebrow">
+
+                Act II · The World Within
+
+            </div>
+
+            <h2 class="section-title">
+
+                The Playbill
+
+            </h2>
+
+            <div class="ornament">✦</div>
+
+            <p class="section-description"
+               style="margin-top: 20px;">
+
+                나를 움직이게 하는 다양한 관심사.
+                프로그램북의 장면을 선택해 보세요.
+
+            </p>
+
+        </div>
+
+
+        <div class="program-book reveal">
+
+            <!-- 왼쪽 페이지 -->
+
+            <div class="book-left">
+
+                <div class="book-label">
+
+                    OFFICIAL PROGRAMME
+
+                </div>
+
+                <h3>
+
+                    Scenes of My World
+
+                </h3>
+
+                <div class="scene-tabs"
+                     aria-label="관심사 목록">
+
+                    <button class="scene-button active"
+                            data-scene="0"
+                            aria-pressed="true">
+
+                        <span class="scene-no">
+                            01.
+                        </span>
+
+                        <span class="scene-label">
+                            인공지능과 기술
+                        </span>
+
+                        <span class="scene-arrow">
+                            ↗
+                        </span>
+
+                    </button>
+
+
+                    <button class="scene-button"
+                            data-scene="1"
+                            aria-pressed="false">
+
+                        <span class="scene-no">
+                            02.
+                        </span>
+
+                        <span class="scene-label">
+                            뮤지컬과 공연예술
+                        </span>
+
+                        <span class="scene-arrow">
+                            ↗
+                        </span>
+
+                    </button>
+
+
+                    <button class="scene-button"
+                            data-scene="2"
+                            aria-pressed="false">
+
+                        <span class="scene-no">
+                            03.
+                        </span>
+
+                        <span class="scene-label">
+                            사람과 헬스케어
+                        </span>
+
+                        <span class="scene-arrow">
+                            ↗
+                        </span>
+
+                    </button>
+
+
+                    <button class="scene-button"
+                            data-scene="3"
+                            aria-pressed="false">
+
+                        <span class="scene-no">
+                            04.
+                        </span>
+
+                        <span class="scene-label">
+                            게임과 인터랙티브 콘텐츠
+                        </span>
+
+                        <span class="scene-arrow">
+                            ↗
+                        </span>
+
+                    </button>
+
+
+                    <button class="scene-button"
+                            data-scene="4"
+                            aria-pressed="false">
+
+                        <span class="scene-no">
+                            05.
+                        </span>
+
+                        <span class="scene-label">
+                            미래의 도시와 일상
+                        </span>
+
+                        <span class="scene-arrow">
+                            ↗
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- 오른쪽 페이지 -->
+
+            <div class="book-right">
+
+                <div id="scene-content"
+                     aria-live="polite">
+
+                    <div class="scene-symbol"
+                         id="scene-symbol"
+                         aria-hidden="true">
+
+                        ✳
+
+                    </div>
+
+                    <div id="scene-category">
+
+                        SCENE 01 — TECHNOLOGY
+
+                    </div>
+
+                    <h3 id="scene-title">
+
+                        Beyond the Algorithm
+
+                    </h3>
+
+                    <p id="scene-description">
+
+                        인공지능이 어떻게 학습하고
+                        세상을 이해하는지 탐구한다.
+                        컴퓨터 비전, 자연어 처리,
+                        생성형 AI 등 다양한 기술을 배우며
+                        사람을 위한 기술의 가능성을 고민한다.
+
+                    </p>
+
+                    <div class="scene-question"
+                         id="scene-question">
+
+                        기술은 어떻게 사람의 삶을
+                        더 나은 방향으로 바꿀 수 있을까?
+
+                    </div>
+
+                </div>
+
+                <span class="page-number"
+                      id="page-number">
+
+                    — 01 —
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     INTERMISSION — 가치관
+====================================== -->
+
+<section id="philosophy">
+
+    <div class="script-frame reveal">
+
+        <div class="eyebrow">
+
+            Intermission · A Moment of Reflection
+
+        </div>
+
+        <div class="quote-mark">
+
+            “
+
+        </div>
+
+        <h2 class="main-quote">
+
+            좋아하는 일을 찾는 것도 좋지만,
+
+            <br>
+
+            <em>
+                좋아하는 일을 만들어 가는 것
+            </em>도
+
+            <br>
+
+            하나의 방법이지 않을까.
+
+        </h2>
+
+        <div class="ornament">✧</div>
+
+        <p class="philosophy-text">
+
+            한때 좋아했던 일이 더 이상 좋지 않을 수도 있고,
+            처음에는 특별한 관심이 없었던 일이
+            계속 경험하다 보면 잘하는 일이 될 수도 있다.
+
+            <br><br>
+
+            그리고 잘하게 된 일이,
+            어느 순간 좋아하는 일이 될지도 모른다.
+
+            <br><br>
+
+            아직 미래를 알 수 없기에
+            지금의 장면에 최선을 다하고 싶다.
+
+        </p>
+
+        <div class="signature">
+
+            — Narim
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     ACT III — 경험 아카이브
+====================================== -->
+
+<section id="archive">
+
+    <div class="container">
+
+        <div class="archive-header reveal">
+
+            <div class="eyebrow">
+
+                Act III · Previous Performances
+
+            </div>
+
+            <h2 class="section-title">
+
+                A Ticket to<br>
+                My Memories.
+
+            </h2>
+
+            <div class="gold-line"></div>
+
+            <p class="section-description">
+
+                내가 지나온 장면들은 사라지지 않는다.
+                경험은 다음 장면을 만들어 가는
+                나만의 기록이 된다.
+                티켓을 클릭해 이야기를 펼쳐 보세요.
+
+            </p>
+
+        </div>
+
+
+        <div class="ticket-list">
+
+            <!-- 티켓 01 -->
+
+            <button class="ticket reveal"
+                    data-project="0">
+
+                <div class="ticket-number">
+
+                    <small>ACT</small>
+
+                    <strong>01</strong>
+
+                </div>
+
+                <div class="ticket-body">
+
+                    <div class="ticket-category">
+
+                        GAME DEVELOPMENT
+
+                    </div>
+
+                    <h3>
+
+                        BUFF UP! Diet
+
+                    </h3>
+
+                    <p>
+
+                        게임 개발 · IT 경진대회 · 팀 프로젝트
+
+                    </p>
+
+                </div>
+
+                <div class="ticket-stub">
+
+                    <div class="barcode"
+                         aria-hidden="true">
+                    </div>
+
+                    <span>ADMIT ONE</span>
+
+                    <span>OPEN ↗</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- 티켓 02 -->
+
+            <button class="ticket reveal"
+                    data-project="1">
+
+                <div class="ticket-number">
+
+                    <small>ACT</small>
+
+                    <strong>02</strong>
+
+                </div>
+
+                <div class="ticket-body">
+
+                    <div class="ticket-category">
+
+                        WEB DEVELOPMENT
+
+                    </div>
+
+                    <h3>
+
+                        My Digital Stage
+
+                    </h3>
+
+                    <p>
+
+                        HTML · CSS · JavaScript · Git
+
+                    </p>
+
+                </div>
+
+                <div class="ticket-stub">
+
+                    <div class="barcode"
+                         aria-hidden="true">
+                    </div>
+
+                    <span>ADMIT ONE</span>
+
+                    <span>OPEN ↗</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- 티켓 03 -->
+
+            <button class="ticket reveal"
+                    data-project="2">
+
+                <div class="ticket-number">
+
+                    <small>ACT</small>
+
+                    <strong>03</strong>
+
+                </div>
+
+                <div class="ticket-body">
+
+                    <div class="ticket-category">
+
+                        VOICE & PERFORMANCE
+
+                    </div>
+
+                    <h3>
+
+                        Beyond the Voice
+
+                    </h3>
+
+                    <p>
+
+                        발성 · 뮤지컬 · 발표 · 커뮤니케이션
+
+                    </p>
+
+                </div>
+
+                <div class="ticket-stub">
+
+                    <div class="barcode"
+                         aria-hidden="true">
+                    </div>
+
+                    <span>ADMIT ONE</span>
+
+                    <span>OPEN ↗</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- 티켓 04 -->
+
+            <button class="ticket reveal"
+                    data-project="3">
+
+                <div class="ticket-number">
+
+                    <small>ACT</small>
+
+                    <strong>04</strong>
+
+                </div>
+
+                <div class="ticket-body">
+
+                    <div class="ticket-category">
+
+                        ARTIFICIAL INTELLIGENCE
+
+                    </div>
+
+                    <h3>
+
+                        Learning to Learn
+
+                    </h3>
+
+                    <p>
+
+                        Python · 머신러닝 · AI 기초 학습
+
+                    </p>
+
+                </div>
+
+                <div class="ticket-stub">
+
+                    <div class="barcode"
+                         aria-hidden="true">
+                    </div>
+
+                    <span>ADMIT ONE</span>
+
+                    <span>OPEN ↗</span>
+
+                </div>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     FINALE — 커튼콜
+====================================== -->
+
+<section id="finale">
+
+    <div class="stage-column left"></div>
+
+    <div class="stage-column right"></div>
+
+    <div class="spotlight spotlight-left"></div>
+
+    <div class="spotlight spotlight-right"></div>
+
+
+    <div class="finale-content reveal">
+
+        <div class="eyebrow">
+
+            Finale · But Not the End
+
+        </div>
+
+        <div class="finale-italic">
+
+            Every ending is a new beginning.
+
+        </div>
+
+        <h2 class="finale-title">
+
+            The Show<br>
+            Must Go On.
+
+        </h2>
+
+        <div class="ornament">✦</div>
+
+        <p class="finale-text">
+
+            아직 보여주지 못한 장면이 많고,
+            아직 만나지 못한 내가 있다.
+
+            <br><br>
+
+            지금의 나는 완성된 작품이 아니라
+            계속해서 쓰이고 있는 이야기다.
+
+        </p>
+
+        <div class="finale-credits">
+
+            WRITTEN & DIRECTED BY NARIM
+
+            <br>
+
+            NEXT ACT — TO BE CONTINUED
+
+        </div>
+
+
+        <div class="finale-actions">
+
+            <button class="theatre-button"
+                    id="encore-button">
+
+                ✦ ENCORE
+
+            </button>
+
+            <button class="theatre-button"
+                    id="replay-button">
+
+                WATCH AGAIN
+
+            </button>
+
+        </div>
+
+        <p id="encore-message"
+           aria-live="polite">
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ======================================
+     푸터
+====================================== -->
+
+<footer>
+
+    <span>
+
+        © NARIM — AN ORIGINAL PRODUCTION
+
+    </span>
+
+    <span>
+
+        NO FINAL CURTAIN. ONLY THE NEXT ACT.
+
+    </span>
+
+</footer>
+
+
+<!-- 극장 밖으로 나가기 -->
+
+<a href="index.html"
+   class="exit-theatre">
+
+    ← 극장 밖으로 나가기
+
+</a>
+
+</div>
+
+
+<!-- ======================================
+     프로젝트 상세 팝업
+====================================== -->
+
+<dialog id="project-dialog"
+        aria-labelledby="modal-title">
+
+    <div class="modal-content">
+
+        <button class="close-modal"
+                id="close-modal"
+                aria-label="상세 내용 닫기">
+
+            ×
+
+        </button>
+
+        <div class="modal-category"
+             id="modal-category">
+        </div>
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-body"></p>
+
+        <p id="modal-lesson"></p>
+
+    </div>
+
+</dialog>
+
+
+<script>
+
+/* =========================================
+   01. 기본 설정
+========================================= */
+
+document.documentElement.classList.add("js");
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const intro =
+    document.getElementById("intro");
+
+const website =
+    document.getElementById("website");
+
+const enterButton =
+    document.getElementById("enter-button");
+
+let theatreOpened = false;
+
+document.body.classList.add("locked");
+
+website.inert = true;
+
+enterButton.focus({
+    preventScroll: true
+});
+
+
+/* =========================================
+   02. 극장 커튼 열기
+========================================= */
+
+function openTheatre() {
+
+    if (theatreOpened) return;
+
+    theatreOpened = true;
+
+    intro.classList.add("open");
+
+    enterButton.disabled = true;
+
+    const delay = reduceMotion ? 0 : 1450;
+
+    setTimeout(() => {
+
+        document.body.classList.remove(
+            "locked"
+        );
+
+        website.inert = false;
+
+        intro.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.querySelector(".logo")
+            .focus({
+                preventScroll: true
+            });
+
+    }, delay);
+
+}
+
+enterButton.addEventListener(
+    "click",
+    openTheatre
+);
+
+
+/* =========================================
+   03. 게임에서 입장했는지 확인
+
+   index.html에서 캐릭터가 입구에
+   도착했을 경우 커튼을 자동으로 연다.
+========================================= */
+
+let enteredFromGame = false;
+
+
+// URL을 통한 확인
+
+const entryParams = new URLSearchParams(
+    window.location.search
+);
+
+if (entryParams.get("entry") === "game") {
+
+    enteredFromGame = true;
+
+}
+
+
+// sessionStorage를 통한 확인
+
+try {
+
+    if (
+        sessionStorage.getItem(
+            "enteredFromTheatreGame"
+        ) === "true"
+    ) {
+
+        enteredFromGame = true;
+
+        sessionStorage.removeItem(
+            "enteredFromTheatreGame"
+        );
+
+    }
+
+} catch (error) {
+
+    console.log(
+        "입장 기록을 사용할 수 없습니다."
+    );
+
+}
+
+
+// 게임에서 입장했다면 자동 실행
+
+if (enteredFromGame) {
+
+    // 입장 버튼 대신 공연 시작 메시지 표시
+
+    enterButton.hidden = true;
+
+    intro.querySelector(".intro-content p")
+        .textContent =
+            "공연이 곧 시작됩니다.";
+
+    setTimeout(
+
+        openTheatre,
+
+        reduceMotion ? 0 : 650
+
+    );
+
+}
+
+
+/* =========================================
+   04. 모바일 메뉴
+========================================= */
+
+const menuButton =
+    document.getElementById("menu-button");
+
+const navigation =
+    document.getElementById("navigation");
+
+function closeMenu() {
+
+    navigation.classList.remove("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+menuButton.addEventListener("click", () => {
+
+    const isOpen =
+        navigation.classList.toggle("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+});
+
+navigation.querySelectorAll("a")
+    .forEach(link => {
+
+        link.addEventListener(
+            "click",
+            closeMenu
+        );
+
+    });
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+
+            closeMenu();
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   05. 마우스를 따라 움직이는 무대 조명
+========================================= */
+
+const hero =
+    document.getElementById("hero");
+
+const finePointer = window.matchMedia(
+    "(pointer: fine)"
+).matches;
+
+if (!reduceMotion && finePointer) {
+
+    let pointerFrame = null;
+
+    hero.addEventListener(
+        "pointermove",
+        event => {
+
+            if (pointerFrame !== null) {
+
+                cancelAnimationFrame(
+                    pointerFrame
+                );
+
+            }
+
+            pointerFrame =
+                requestAnimationFrame(() => {
+
+                    const rect =
+                        hero.getBoundingClientRect();
+
+                    const x =
+
+                        (event.clientX - rect.left)
+
+                        / rect.width * 100;
+
+                    const y =
+
+                        (event.clientY - rect.top)
+
+                        / rect.height * 100;
+
+                    hero.style.setProperty(
+                        "--mx",
+                        x + "%"
+                    );
+
+                    hero.style.setProperty(
+                        "--my",
+                        y + "%"
+                    );
+
+                    pointerFrame = null;
+
+                });
+
+        }
+    );
+
+    hero.addEventListener(
+        "pointerleave",
+        () => {
+
+            if (pointerFrame !== null) {
+
+                cancelAnimationFrame(
+                    pointerFrame
+                );
+
+            }
+
+            hero.style.setProperty(
+                "--mx",
+                "50%"
+            );
+
+            hero.style.setProperty(
+                "--my",
+                "35%"
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   06. 황금빛 입자 생성
+========================================= */
+
+if (!reduceMotion) {
+
+    const particles =
+        document.getElementById("particles");
+
+    const amount =
+        window.innerWidth < 650 ? 12 : 30;
+
+    for (let i = 0; i < amount; i++) {
+
+        const particle =
+            document.createElement("span");
+
+        particle.className = "particle";
+
+        const size =
+            Math.random() * 2.5 + 1;
+
+        particle.style.width =
+            size + "px";
+
+        particle.style.height =
+            size + "px";
+
+        particle.style.left =
+            Math.random() * 100 + "%";
+
+        particle.style.top =
+            Math.random() * 100 + "%";
+
+        particle.style.animationDuration =
+            5 + Math.random() * 7 + "s";
+
+        particle.style.animationDelay =
+            -Math.random() * 10 + "s";
+
+        particles.appendChild(particle);
+
+    }
+
+}
+
+
+/* =========================================
+   07. 스크롤에 따른 콘텐츠 등장
+========================================= */
+
+const reveals =
+    document.querySelectorAll(".reveal");
+
+if (
+    "IntersectionObserver" in window
+    && !reduceMotion
+) {
+
+    const revealObserver =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                        revealObserver.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.1
+            }
+
+        );
+
+    reveals.forEach(element => {
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    reveals.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+
+/* =========================================
+   08. 스크롤 진행 표시
+========================================= */
+
+const progress =
+    document.getElementById("progress");
+
+const sections = [
+
+    ...document.querySelectorAll("main section")
+
+];
+
+const navLinks = [
+
+    ...navigation.querySelectorAll("a")
+
+];
+
+let scrollFrame = null;
+
+function updateScroll() {
+
+    const scrollTop = window.scrollY;
+
+    const maxScroll =
+
+        document.documentElement.scrollHeight
+
+        - window.innerHeight;
+
+    const percent = maxScroll > 0
+
+        ? scrollTop / maxScroll * 100
+
+        : 0;
+
+    progress.style.width =
+
+        Math.max(0, Math.min(100, percent))
+
+        + "%";
+
+    let currentSection = sections[0].id;
+
+    sections.forEach(section => {
+
+        if (
+
+            section.getBoundingClientRect().top
+
+            <= window.innerHeight * 0.4
+
+        ) {
+
+            currentSection = section.id;
+
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        const isActive =
+
+            link.getAttribute("href")
+
+            === "#" + currentSection;
+
+        link.classList.toggle(
+
+            "active",
+
+            isActive
+
+        );
+
+        if (isActive) {
+
+            link.setAttribute(
+
+                "aria-current",
+
+                "location"
+
+            );
+
+        } else {
+
+            link.removeAttribute(
+
+                "aria-current"
+
+            );
+
+        }
+
+    });
+
+    scrollFrame = null;
+
+}
+
+window.addEventListener(
+
+    "scroll",
+
+    () => {
+
+        if (scrollFrame === null) {
+
+            scrollFrame = requestAnimationFrame(
+
+                updateScroll
+
+            );
+
+        }
+
+    },
+
+    { passive: true }
+
+);
+
+window.addEventListener(
+
+    "resize",
+
+    updateScroll
+
+);
+
+updateScroll();
+
+
+/* =========================================
+   09. 관심사 프로그램북 데이터
+
+   관심사 설명을 수정하려면
+   아래 배열을 변경하면 된다.
+========================================= */
+
+const scenes = [
+
+    {
+        symbol: "✳",
+
+        category: "SCENE 01 — TECHNOLOGY",
+
+        title: "Beyond the Algorithm",
+
+        description:
+            "인공지능이 어떻게 학습하고 세상을 이해하는지 탐구한다. 컴퓨터 비전, 자연어 처리, 생성형 AI 등 다양한 기술을 배우며 사람을 위한 기술의 가능성을 고민한다.",
+
+        question:
+            "기술은 어떻게 사람의 삶을 더 나은 방향으로 바꿀 수 있을까?"
+    },
+
+    {
+        symbol: "✦",
+
+        category: "SCENE 02 — PERFORMING ARTS",
+
+        title: "Under the Spotlight",
+
+        description:
+            "뮤지컬 속 인물의 감정과 이야기가 음악, 발성, 연기, 무대 연출을 통해 전달되는 과정에 매력을 느낀다. 같은 목소리도 표현 방법에 따라 전혀 다른 인물이 될 수 있다는 점이 흥미롭다.",
+
+        question:
+            "하나의 목소리는 어떻게 새로운 세계를 만들어 낼까?"
+    },
+
+    {
+        symbol: "♡",
+
+        category: "SCENE 03 — HUMAN & HEALTH",
+
+        title: "Technology with a Heart",
+
+        description:
+            "기술의 발전이 사람의 건강과 일상에 어떤 의미를 갖는지 고민한다. AI 헬스케어와 인간 중심의 기술을 탐색하며 공학이 실제 사람에게 도움이 되는 방법을 알아가고 싶다.",
+
+        question:
+            "가장 인간적인 기술은 어떤 모습일까?"
+    },
+
+    {
+        symbol: "✧",
+
+        category: "SCENE 04 — INTERACTIVE MEDIA",
+
+        title: "Worlds We Create",
+
+        description:
+            "게임, 그래픽, UI 디자인과 인터랙티브 콘텐츠에 관심이 있다. 단순히 기능하는 프로그램을 넘어 사용자가 즐기고 경험하며 이야기에 참여할 수 있는 세계를 만들고 싶다.",
+
+        question:
+            "코드는 어떻게 하나의 경험이 될 수 있을까?"
+    },
+
+    {
+        symbol: "◎",
+
+        category: "SCENE 05 — FUTURE LIVING",
+
+        title: "The City of Tomorrow",
+
+        description:
+            "스마트시티, 스마트홈, IoT처럼 기술이 일상의 공간과 연결되는 분야에 관심이 있다. 더 편리하고 안전한 미래의 생활환경을 만드는 기술의 가능성을 탐색하고 있다.",
+
+        question:
+            "미래의 도시는 사람을 어떻게 이해하게 될까?"
+    }
+
+];
+
+
+/* =========================================
+   10. 프로그램북 클릭 기능
+========================================= */
+
+const sceneButtons =
+    document.querySelectorAll(".scene-button");
+
+const sceneContent =
+    document.getElementById("scene-content");
+
+sceneButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const index =
+            Number(button.dataset.scene);
+
+        const scene = scenes[index];
+
+        if (!scene) return;
+
+        sceneButtons.forEach(item => {
+
+            const selected = item === button;
+
+            item.classList.toggle(
+                "active",
+                selected
+            );
+
+            item.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+
+        });
+
+        document.getElementById(
+            "scene-symbol"
+        ).textContent = scene.symbol;
+
+        document.getElementById(
+            "scene-category"
+        ).textContent = scene.category;
+
+        document.getElementById(
+            "scene-title"
+        ).textContent = scene.title;
+
+        document.getElementById(
+            "scene-description"
+        ).textContent = scene.description;
+
+        document.getElementById(
+            "scene-question"
+        ).textContent = scene.question;
+
+        document.getElementById(
+            "page-number"
+        ).textContent =
+
+            "— "
+
+            + String(index + 1).padStart(2, "0")
+
+            + " —";
+
+
+        sceneContent.classList.remove(
+            "page-turn"
+        );
+
+        if (!reduceMotion) {
+
+            void sceneContent.offsetWidth;
+
+            sceneContent.classList.add(
+                "page-turn"
+            );
+
+        }
+
+    });
+
+});
+
+
+/* =========================================
+   11. 프로젝트 아카이브 데이터
+
+   티켓을 클릭했을 때 나타나는 내용
+========================================= */
+
+const projects = [
+
+    {
+        category: "ACT 01 — GAME DEVELOPMENT",
+
+        title: "BUFF UP! Diet",
+
+        body:
+            "건강 관리와 게임을 결합한 2D 게임 팀 프로젝트. Godot을 활용하여 게임을 제작하면서 기획, UI, 캐릭터, 씬 구성, 카메라, 아이템과 적의 로직, 효과음 등 여러 제작 과정에 참여했다. 게임을 통해 사용자의 생활 습관에 동기를 부여할 수 있는 방법을 고민했다.",
+
+        lesson:
+            "기술과 기획, 디자인은 따로 존재하는 것이 아니라 하나의 사용자 경험을 만들기 위해 연결된다."
+    },
+
+    {
+        category: "ACT 02 — WEB DEVELOPMENT",
+
+        title: "My Digital Stage",
+
+        body:
+            "HTML, CSS, JavaScript를 활용한 개인 홈페이지 제작 경험. 픽셀아트 스타일의 UI와 페이지 이동 기능을 구현하고 Git 브랜치, 커밋, 푸시, Pull Request 등 협업에 필요한 개발 과정을 학습했다.",
+
+        lesson:
+            "작은 기능이라도 직접 구현하고 문제를 해결하는 경험이 다음 도전의 기반이 된다."
+    },
+
+    {
+        category: "ACT 03 — VOICE & PERFORMANCE",
+
+        title: "Beyond the Voice",
+
+        body:
+            "발성과 보이스 수업을 통해 후두, 호흡, 공명과 뮤지컬 발성의 관계를 탐구했다. 게임 경진대회에서의 발표 경험을 바탕으로 효과적인 전달을 위한 개인 발성 프로그램을 기획하며 목소리와 청중의 이해가 어떻게 연결되는지 고민했다.",
+
+        lesson:
+            "발표는 단순히 말하는 기술이 아니라, 내가 가진 생각을 상대방에게 전달하는 기술이다."
+    },
+
+    {
+        category: "ACT 04 — ARTIFICIAL INTELLIGENCE",
+
+        title: "Learning to Learn",
+
+        body:
+            "인공지능과 프로그래밍의 기초를 배우며 Python, C++, 머신러닝, 컴퓨터 비전, 자연어 처리 등 다양한 분야를 탐색하고 있다. 개념과 원리를 이해하는 학습을 통해 앞으로의 전문 분야를 찾아가고 있다.",
+
+        lesson:
+            "무엇을 알고 있는가만큼 중요한 것은 새로운 것을 어떻게 배우는가이다."
+    }
+
+];
+
+
+/* =========================================
+   12. 공연 티켓 상세 팝업
+========================================= */
+
+const dialog =
+    document.getElementById(
+        "project-dialog"
+    );
+
+const closeModal =
+    document.getElementById(
+        "close-modal"
+    );
+
+let previousFocus = null;
+
+document.querySelectorAll(".ticket")
+    .forEach(ticket => {
+
+        ticket.addEventListener(
+            "click",
+            () => {
+
+                const project =
+
+                    projects[
+                        Number(ticket.dataset.project)
+                    ];
+
+                if (!project) return;
+
+                previousFocus = ticket;
+
+                document.getElementById(
+                    "modal-category"
+                ).textContent = project.category;
+
+                document.getElementById(
+                    "modal-title"
+                ).textContent = project.title;
+
+                document.getElementById(
+                    "modal-body"
+                ).textContent = project.body;
+
+                document.getElementById(
+                    "modal-lesson"
+                ).textContent = project.lesson;
+
+                if (
+
+                    typeof dialog.showModal
+
+                    === "function"
+
+                ) {
+
+                    dialog.showModal();
+
+                } else {
+
+                    dialog.setAttribute(
+                        "open",
+                        ""
+                    );
+
+                }
+
+                document.body.classList.add(
+                    "locked"
+                );
+
+                closeModal.focus();
+
+            }
+        );
+
+    });
+
+function restorePage() {
+
+    document.body.classList.remove(
+        "locked"
+    );
+
+    if (previousFocus) {
+
+        previousFocus.focus({
+            preventScroll: true
+        });
+
+    }
+
+}
+
+function closeProject() {
+
+    if (
+
+        typeof dialog.close
+
+        === "function"
+
+    ) {
+
+        dialog.close();
+
+    } else {
+
+        dialog.removeAttribute("open");
+
+        restorePage();
+
+    }
+
+}
+
+closeModal.addEventListener(
+
+    "click",
+
+    closeProject
+
+);
+
+dialog.addEventListener(
+
+    "close",
+
+    restorePage
+
+);
+
+
+// 팝업 바깥쪽 클릭하면 닫기
+
+dialog.addEventListener("click", event => {
+
+    if (event.target === dialog) {
+
+        const rect =
+            dialog.getBoundingClientRect();
+
+        const outside =
+
+            event.clientX < rect.left
+
+            ||
+
+            event.clientX > rect.right
+
+            ||
+
+            event.clientY < rect.top
+
+            ||
+
+            event.clientY > rect.bottom;
+
+        if (outside) {
+
+            closeProject();
+
+        }
+
+    }
+
+});
+
+
+/* =========================================
+   13. 앙코르 메시지 및 꽃가루
+========================================= */
+
+const encoreButton =
+    document.getElementById(
+        "encore-button"
+    );
+
+const encoreMessage =
+    document.getElementById(
+        "encore-message"
+    );
+
+const encoreMessages = [
+
+    "모든 순간은 다음 장면을 위한 리허설이다.",
+
+    "아직 쓰이지 않은 이야기가 기다리고 있다.",
+
+    "오늘의 작은 도전이 내일의 새로운 무대가 된다.",
+
+    "나의 이야기는 여기서 끝나지 않는다."
+
+];
+
+let encoreCount = 0;
+
+encoreButton.addEventListener("click", () => {
+
+    encoreMessage.textContent =
+
+        encoreMessages[
+
+            encoreCount % encoreMessages.length
+
+        ];
+
+    encoreCount++;
+
+    if (reduceMotion) return;
+
+    encoreButton.disabled = true;
+
+    const colors = [
+
+        "#d6b17b",
+
+        "#f0e3cb",
+
+        "#781c32",
+
+        "#aa777e"
+
+    ];
+
+    for (let i = 0; i < 55; i++) {
+
+        const confetti =
+            document.createElement("span");
+
+        confetti.className = "confetti";
+
+        confetti.setAttribute(
+
+            "aria-hidden",
+
+            "true"
+
+        );
+
+        confetti.style.left =
+
+            Math.random() * 100 + "vw";
+
+        confetti.style.top = "-15px";
+
+        confetti.style.background =
+
+            colors[
+
+                Math.floor(
+                    Math.random() * colors.length
+                )
+
+            ];
+
+        confetti.style.setProperty(
+
+            "--drift",
+
+            (Math.random() * 240 - 120) + "px"
+
+        );
+
+        confetti.style.animationDelay =
+
+            Math.random() * .6 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(
+
+            () => confetti.remove(),
+
+            3500
+
+        );
+
+    }
+
+    setTimeout(() => {
+
+        encoreButton.disabled = false;
+
+    }, 1200);
+
+});
+
+
+/* =========================================
+   14. 공연 처음부터 다시 보기
+========================================= */
+
+document.getElementById("replay-button")
+
+    .addEventListener("click", () => {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior:
+                reduceMotion ? "auto" : "smooth"
+
+        });
+
+    });
+
+
+/* =========================================
+   15. 극장 밖으로 돌아가기
+
+   커튼을 닫은 후 index.html로 이동
+========================================= */
+
+const exitButton =
+    document.querySelector(".exit-theatre");
+
+let exiting = false;
+
+exitButton.addEventListener("click", event => {
+
+    if (exiting) {
+
+        event.preventDefault();
+
+        return;
+
+    }
+
+    if (reduceMotion) return;
+
+    event.preventDefault();
+
+    exiting = true;
+
+    document.body.classList.add("locked");
+
+    website.inert = true;
+
+    intro.removeAttribute("aria-hidden");
+
+    intro.classList.remove("open");
+
+    intro.querySelector(".intro-content p")
+        .textContent =
+            "다음 공연에서 다시 만나요.";
+
+    enterButton.hidden = true;
+
+    setTimeout(() => {
+
+        window.location.href = "index.html";
+
+    }, 1500);
+
+});
+
+</script>
+
+</body>
+</html>
