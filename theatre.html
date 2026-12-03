@@ -4224,29 +4224,29 @@ const pixelIcons = {
     // 뮤지컬 — 공연 티켓
 
     musical: `
-        <svg viewBox="0 0 32 32">
-            <path d="
-                M3 7 H29 V12 H26 V20
-                H29 V25 H3 V20 H6 V12 H3 Z
-            "
-            fill="#b58c54"/>
+    <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+    <!-- 줄기 -->
+    <rect x="16" y="5" width="3" height="16" fill="#b58c54"/>
+    <rect x="23" y="3" width="3" height="14" fill="#b58c54"/>
 
-            <rect x="7" y="10"
-                  width="18" height="12"
-                  fill="#f4dca5"/>
+    <!-- 빔 -->
+    <rect x="16" y="5" width="10" height="3" fill="#b58c54"/>
+    <rect x="18" y="8" width="8" height="2" fill="#f4dca5"/>
 
-            <path d="
-                M13 12 H17 V15 H20 V18
-                H17 V21 H13 V18 H10
-                V15 H13 Z
-            "
-            fill="#781c32"/>
+    <!-- 왼쪽 음표 머리 -->
+    <rect x="11" y="20" width="2" height="2" fill="#781c32"/>
+    <rect x="13" y="19" width="5" height="2" fill="#781c32"/>
+    <rect x="18" y="20" width="2" height="2" fill="#781c32"/>
+    <rect x="12" y="21" width="7" height="2" fill="#781c32"/>
+    <rect x="13" y="23" width="5" height="1" fill="#781c32"/>
 
-            <path d="M23 8 V24"
-                  stroke="#806441"
-                  stroke-width="1"
-                  stroke-dasharray="2 2"/>
-        </svg>
+    <!-- 오른쪽 음표 머리 -->
+    <rect x="18" y="16" width="2" height="2" fill="#781c32"/>
+    <rect x="20" y="15" width="5" height="2" fill="#781c32"/>
+    <rect x="25" y="16" width="2" height="2" fill="#781c32"/>
+    <rect x="19" y="17" width="7" height="2" fill="#781c32"/>
+    <rect x="20" y="19" width="5" height="1" fill="#781c32"/>
+    </svg>
     `,
 
     // 헬스케어 — 픽셀 하트
@@ -4808,6 +4808,3566 @@ exitButton.addEventListener("click", event => {
     }, 1500);
 
 });
+
+</script>
+<!-- =========================================
+     MEMORY ARCHIVE — 발권기 및 기억 여권
+     기존 </body> 태그 바로 위에 추가
+========================================= -->
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
+
+<style>
+
+/* =========================================
+   01. 기억 보관소 디자인
+========================================= */
+
+#memory-archive {
+
+    --memory-gold: #d6b17b;
+    --memory-paper: #efe2c5;
+    --memory-red: #781c32;
+
+    --memory-font: "Galmuri11", monospace;
+    --memory-en: "VT323", monospace;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 340px)
+        minmax(0, 650px);
+
+    align-items: start;
+    justify-content: center;
+
+    gap: clamp(30px, 5vw, 70px);
+
+    margin: 45px auto 0;
+    width: 100%;
+
+}
+
+#archive .container {
+
+    max-width: 1280px;
+
+}
+
+#memory-archive img {
+
+    display: block;
+    width: 100%;
+
+}
+
+#memory-archive button {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+#memory-archive [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =========================================
+   02. 발권기
+========================================= */
+
+.memory-machine-area {
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+.memory-machine {
+
+    width: 100%;
+    max-width: 340px;
+
+    margin: auto;
+
+    position: relative;
+
+    aspect-ratio: 896 / 1200;
+
+    container-type: inline-size;
+
+}
+
+.memory-machine-image {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+    filter: drop-shadow(
+        5px 8px 6px #0005
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* 발권기 LCD 디스플레이 */
+
+.memory-screen {
+
+    position: absolute;
+
+    left: 29%;
+    top: 19.2%;
+
+    width: 42%;
+    height: 20.8%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: #f0d6a3;
+
+    font-family: var(--memory-en);
+
+}
+
+.memory-screen small {
+
+    font-size: 4.3cqw;
+    letter-spacing: .3cqw;
+
+}
+
+.memory-screen strong {
+
+    display: block;
+
+    font-size: 13cqw;
+    line-height: 1.3;
+
+    font-weight: 400;
+
+}
+
+#memory-machine-status {
+
+    font-size: 3.8cqw;
+    line-height: 1.4;
+
+}
+
+
+/* 2026 버튼 */
+
+.memory-year-button {
+
+    position: absolute;
+
+    left: 35.4%;
+    top: 54%;
+
+    width: 29.2%;
+    height: 8.5%;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #f0d6a3;
+
+    font-family: var(--memory-en);
+
+    font-size: 11cqw;
+    line-height: 1;
+
+    text-shadow: 2px 2px #431c26;
+
+    transition: .15s;
+
+}
+
+.memory-year-button:hover:not(:disabled) {
+
+    background: #ffffff10;
+
+    color: #fff1cb;
+
+    text-shadow: 0 0 10px #ffd38a;
+
+}
+
+.memory-year-button:active:not(:disabled) {
+
+    transform: translateY(3px);
+
+    background: #0003;
+
+}
+
+.memory-year-button:disabled {
+
+    opacity: .5;
+
+}
+
+
+/* =========================================
+   03. 티켓 출력 영역
+
+   중요:
+   absolute 대신 일반 레이아웃 사용
+   티켓과 안내 문구가 겹치지 않음
+========================================= */
+
+.memory-output {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 340px;
+
+    margin: 0 auto;
+
+    perspective: 1000px;
+
+    z-index: 3;
+
+}
+
+.memory-output:not(:empty) {
+
+    margin-top: 8px;
+    margin-bottom: 20px;
+
+}
+
+.memory-print {
+
+    width: 100%;
+
+    animation: memoryPrint
+        1.2s ease-out both;
+
+}
+
+@keyframes memoryPrint {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateY(-75%)
+            scale(.38);
+
+        clip-path: inset(100% 0 0 0);
+
+    }
+
+    45% {
+
+        opacity: 1;
+
+        transform:
+            translateY(-30%)
+            scale(.38);
+
+        clip-path: inset(0);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        clip-path: inset(0);
+
+    }
+
+}
+
+
+/* =========================================
+   04. 가로형 티켓
+========================================= */
+
+.memory-ticket {
+
+    display: block;
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1086 / 402;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .65s ease;
+
+}
+
+.memory-ticket:hover:not(.flipped) {
+
+    transform:
+        translateY(-5px)
+        rotate(-2deg);
+
+}
+
+.memory-ticket.flipped {
+
+    transform: rotateY(180deg);
+
+}
+
+.memory-face {
+
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    color: #654037;
+
+    container-type: inline-size;
+
+}
+
+.memory-face-back {
+
+    transform: rotateY(180deg);
+
+}
+
+
+/* 실제 PNG 이미지를 직접 표시 */
+
+.memory-ticket-paper {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    image-rendering: pixelated;
+
+    pointer-events: none;
+
+}
+
+
+/* 이미지 파일을 찾지 못했을 때의 대체 디자인 */
+
+.memory-ticket-paper.asset-missing {
+
+    display: none;
+
+}
+
+.memory-face:has(.asset-missing) {
+
+    background: #fff0cb;
+
+    border: 3px solid #b89550;
+
+    box-shadow:
+        inset 0 0 0 3px #fff0cb,
+        inset 0 0 0 5px #781c32;
+
+}
+
+
+/* =========================================
+   05. 티켓 앞면 콘텐츠
+========================================= */
+
+.memory-art {
+
+    position: absolute;
+
+    left: 9%;
+    top: 27%;
+
+    width: 16%;
+    height: 46%;
+
+    display: grid;
+    place-items: center;
+
+}
+
+.memory-art svg {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    shape-rendering: crispEdges;
+
+}
+
+.memory-ticket-year {
+
+    position: absolute;
+
+    left: 30%;
+    top: 14%;
+    width: 44%;
+
+    font-family: var(--memory-en);
+
+    font-size: 4.5cqw;
+    line-height: 1;
+
+    color: #866033;
+
+    text-align: center;
+
+}
+
+.memory-ticket-name {
+
+    position: absolute;
+
+    left: 30%;
+    top: 31%;
+
+    width: 44%;
+    height: 40%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: var(--memory-font);
+
+    font-size: 4.8cqw;
+    line-height: 1.35;
+
+    text-align: center;
+
+    word-break: keep-all;
+
+    overflow-wrap: anywhere;
+
+    color: #513830;
+
+}
+
+.memory-ticket-category {
+
+    position: absolute;
+
+    left: 30%;
+    top: 80%;
+
+    width: 44%;
+
+    font-family: var(--memory-en);
+
+    font-size: 3.8cqw;
+    line-height: 1;
+
+    text-align: center;
+
+}
+
+.memory-ticket-stub {
+
+    position: absolute;
+
+    left: 81%;
+    top: 17%;
+
+    width: 15%;
+    height: 68%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 1.5cqw;
+
+    font-family: var(--memory-en);
+
+    font-size: 4cqw;
+    line-height: 1;
+
+    color: #781c32;
+
+}
+
+.memory-barcode {
+
+    width: 65%;
+    height: 8cqw;
+
+    background: repeating-linear-gradient(
+
+        90deg,
+
+        #51372d 0 1px,
+        transparent 1px 3px,
+        #51372d 3px 5px,
+        transparent 5px 7px
+
+    );
+
+}
+
+
+/* =========================================
+   06. 티켓 뒷면
+========================================= */
+
+.memory-back-text {
+
+    position: absolute;
+
+    inset: 13% 10%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    gap: 1.4cqw;
+
+}
+
+.memory-back-text small {
+
+    font-family: var(--memory-en);
+
+    font-size: 4cqw;
+    line-height: 1;
+
+    color: #967345;
+
+}
+
+.memory-back-text p {
+
+    font-family: var(--memory-font);
+
+    font-size: 4.1cqw;
+    line-height: 1.6;
+
+    word-break: keep-all;
+
+    color: #513830;
+
+}
+
+
+/* =========================================
+   07. 티켓 기록 버튼 및 안내
+========================================= */
+
+.memory-instructions {
+
+    margin-top: 16px;
+
+    text-align: center;
+
+    min-height: 35px;
+
+    color: #d9c9b0;
+
+    font-family: var(--memory-font);
+
+    font-size: 12px;
+    line-height: 1.8;
+
+}
+
+.memory-collect-button {
+
+    display: block;
+
+    width: 100%;
+    max-width: 290px;
+
+    margin: 18px auto;
+
+    padding: 15px 10px;
+
+    background: #781c32;
+
+    color: #f4dca5;
+
+    border: 2px solid #d6b17b;
+
+    box-shadow: 4px 4px 0 #715132;
+
+    font-family: var(--memory-font);
+
+    font-size: 13px;
+
+    transition: .2s;
+
+}
+
+.memory-collect-button:hover {
+
+    color: #151824;
+
+    background: #d6b17b;
+
+    transform: translateY(-3px);
+
+}
+
+.memory-collect-button:active {
+
+    transform: translate(3px, 3px);
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================
+   08. 기억 여권
+
+   발권기와 상단 높이 맞추기
+========================================= */
+
+.memory-passport-area {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: center;
+
+}
+
+.memory-passport-label {
+
+    font-family: var(--memory-en);
+
+    font-size: 25px;
+    line-height: 1;
+
+    letter-spacing: 2px;
+
+    color: #d6b17b;
+
+    margin-bottom: 14px;
+
+}
+
+.memory-book-desk {
+
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+
+    aspect-ratio: 880 / 595;
+
+    margin: 0 auto;
+
+    perspective: 1800px;
+
+}
+
+.memory-book {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition: transform .85s;
+
+}
+
+.memory-book.closed {
+
+    transform: translateX(-25%);
+
+}
+
+.memory-book-base {
+
+    position: absolute;
+
+    inset: -1.5%;
+
+    background: #642d3b;
+
+    border: 2px solid #9b7750;
+
+    box-shadow:
+
+        3px 4px 0 #a58a62,
+        6px 7px 0 #59303a,
+        10px 12px 20px #0006;
+
+}
+
+.memory-book-base::before,
+.memory-book-base::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 50%;
+
+    background-image:
+        var(--passport-back-image);
+
+    background-size: 100% 100%;
+
+}
+
+.memory-book-base::before {
+
+    left: 0;
+
+}
+
+.memory-book-base::after {
+
+    right: 0;
+
+}
+
+
+/* =========================================
+   09. 개별 페이지
+========================================= */
+
+.memory-page,
+.memory-leaf-face {
+
+    position: absolute;
+
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background-color: #efe2c5;
+
+    background-image:
+        var(--passport-page-image);
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    color: #654b37;
+
+    text-align: left;
+
+    container-type: inline-size;
+
+    overflow: hidden;
+
+}
+
+.memory-page.left {
+
+    left: 0;
+
+}
+
+.memory-page.right {
+
+    left: 50%;
+
+}
+
+.memory-page-inner {
+
+    position: absolute;
+
+    inset: 7% 7% 8%;
+
+}
+
+.memory-page.left::after,
+.memory-page.right::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+}
+
+.memory-page.left::after {
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent 80%,
+
+        #6e492a40
+
+    );
+
+}
+
+.memory-page.right::after {
+
+    background: linear-gradient(
+
+        90deg,
+
+        #6e492a40,
+
+        transparent 15%
+
+    );
+
+}
+
+.memory-binding {
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+    bottom: 0;
+
+    width: 12px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        #60452f55,
+
+        transparent
+
+    );
+
+    pointer-events: none;
+
+    z-index: 2;
+
+}
+
+
+/* 닫힌 상태 */
+
+.memory-book.closed .memory-page,
+.memory-book.closed .memory-book-base,
+.memory-book.closed .memory-binding {
+
+    opacity: 0;
+
+}
+
+
+/* =========================================
+   10. 책 표지 및 3D 회전
+========================================= */
+
+.memory-leaf {
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    transition: transform 1s
+        cubic-bezier(.42,.05,.22,1);
+
+    z-index: 10;
+
+    pointer-events: none;
+
+}
+
+.memory-leaf.turned {
+
+    transform: rotateY(-180deg);
+
+}
+
+.memory-leaf-face {
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    box-shadow: 2px 3px 9px #0003;
+
+}
+
+.memory-leaf-back {
+
+    transform: rotateY(180deg);
+
+}
+
+.memory-leaf-face::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+        90deg,
+
+        #49311c25,
+
+        transparent 25%,
+
+        transparent 80%,
+
+        #49311c18
+
+    );
+
+    pointer-events: none;
+
+}
+
+.memory-cover-leaf {
+
+    pointer-events: auto;
+
+    z-index: 20;
+
+}
+
+.memory-cover-leaf.turned {
+
+    pointer-events: none;
+
+}
+
+.memory-cover {
+
+    position: absolute;
+
+    inset: -1%;
+
+    width: 102%;
+    height: 102%;
+
+    padding: 0;
+    border: none;
+
+    background-color: #642d3b;
+
+    background-image:
+        var(--passport-cover-image);
+
+    background-size: 100% 100%;
+
+    color: #efd3a0;
+
+    backface-visibility: hidden;
+
+    container-type: inline-size;
+
+}
+
+.memory-cover-title {
+
+    position: absolute;
+
+    top: 18%;
+
+    left: 10%;
+    width: 80%;
+
+    font-family: var(--memory-en);
+
+    font-size: 14cqw;
+    line-height: .95;
+
+}
+
+.memory-cover-year {
+
+    position: absolute;
+
+    top: 72%;
+    left: 10%;
+    width: 80%;
+
+    font-family: var(--memory-en);
+
+    font-size: 10cqw;
+
+}
+
+.memory-cover-note {
+
+    position: absolute;
+
+    top: 85%;
+    left: 10%;
+    width: 80%;
+
+    font-family: var(--memory-en);
+
+    font-size: 5cqw;
+
+    letter-spacing: .3cqw;
+
+}
+
+
+/* =========================================
+   11. 여권 속 콘텐츠
+========================================= */
+
+.memory-page-heading {
+
+    font-family: var(--memory-en);
+
+    font-size: 6.4cqw;
+    line-height: 1.2;
+
+    color: #937047;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #b49a76;
+
+}
+
+.memory-book-ticket {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1086 / 402;
+
+    margin-top: 13%;
+
+    transform: rotate(-3deg);
+
+}
+
+.memory-page-description {
+
+    margin-top: 12%;
+
+    font-family: var(--memory-font);
+
+    font-size: 5cqw;
+
+    line-height: 1.85;
+
+    word-break: keep-all;
+
+}
+
+.memory-page-number {
+
+    position: absolute;
+
+    bottom: 2%;
+
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    font-family: var(--memory-en);
+
+    font-size: 5.8cqw;
+
+    color: #9d815a;
+
+}
+
+
+/* 빈 티켓 자리 */
+
+.memory-empty {
+
+    width: 100%;
+
+    aspect-ratio: 1086 / 402;
+
+    margin-top: 13%;
+
+    border: 1px dashed #b49a76;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: #a78d65;
+
+    font-family: var(--memory-en);
+
+    font-size: 5.5cqw;
+
+    line-height: 1.2;
+
+}
+
+.memory-empty-star {
+
+    font-size: 14cqw;
+
+    line-height: 1;
+
+}
+
+.memory-empty-text {
+
+    margin-top: 12%;
+
+    font-family: var(--memory-font);
+
+    font-size: 4.6cqw;
+
+    color: #ad9371;
+
+    text-align: center;
+
+}
+
+
+/* 관람 완료 도장 */
+
+.memory-stamp {
+
+    display: inline-block;
+
+    margin-top: 8%;
+
+    padding: 4px 8px;
+
+    border: 2px solid #9d4248;
+
+    color: #9d4248;
+
+    font-family: var(--memory-en);
+
+    font-size: 7cqw;
+
+    line-height: 1;
+
+    transform: rotate(-12deg);
+
+}
+
+.memory-stamp.fresh {
+
+    animation: memoryStamp .4s both;
+
+}
+
+@keyframes memoryStamp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            rotate(-12deg)
+            scale(2);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            rotate(-12deg)
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   12. 책장 클릭 영역
+========================================= */
+
+.memory-page-hit {
+
+    position: absolute;
+
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    z-index: 5;
+
+    background: transparent;
+
+    border: none;
+
+}
+
+.memory-page-hit.left {
+
+    left: 0;
+
+    cursor: w-resize;
+
+}
+
+.memory-page-hit.right {
+
+    right: 0;
+
+    cursor: e-resize;
+
+}
+
+.memory-page-hit:not(:disabled):hover {
+
+    background: #9673450a;
+
+}
+
+.memory-page-corner {
+
+    position: absolute;
+
+    bottom: 0;
+    right: 0;
+
+    width: 11%;
+
+    aspect-ratio: 1;
+
+    background: linear-gradient(
+
+        135deg,
+
+        transparent 50%,
+
+        #c6ac81 50%,
+
+        #eadabd 85%
+
+    );
+
+}
+
+
+/* =========================================
+   13. 여권 조작 버튼
+========================================= */
+
+.memory-controls {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+    font-family: var(--memory-en);
+
+    font-size: 21px;
+
+    color: #d6b17b;
+
+}
+
+.memory-controls button {
+
+    padding: 5px 12px;
+
+    min-width: 35px;
+
+    border: 1px solid #d6b17b88;
+
+    background: #202330;
+
+    color: #d6b17b;
+
+}
+
+.memory-controls button:hover:not(:disabled) {
+
+    background: #d6b17b;
+
+    color: #151824;
+
+}
+
+.memory-book-hint {
+
+    font-family: var(--memory-font);
+
+    font-size: 11px;
+
+    color: #bcb5bd;
+
+    margin-top: 12px;
+
+}
+
+.memory-progress-label {
+
+    font-family: var(--memory-en);
+
+    font-size: 22px;
+
+    color: #d6b17b;
+
+    margin-top: 18px;
+
+}
+
+.memory-progress {
+
+    height: 4px;
+
+    width: 75%;
+
+    margin: 10px auto 15px;
+
+    background: #d6b17b25;
+
+}
+
+#memory-progress-bar {
+
+    height: 100%;
+
+    width: 0;
+
+    background: #d6b17b;
+
+    transition: width .4s;
+
+}
+
+.memory-reset {
+
+    font-family: var(--memory-en);
+
+    font-size: 17px;
+
+    color: #aa977d;
+
+    background: transparent;
+
+    border: 0;
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================================
+   14. 골든 티켓
+========================================= */
+
+.memory-golden-ticket {
+
+    margin-top: 12%;
+
+    padding: 10% 5%;
+
+    border: 3px double #946734;
+
+    background: linear-gradient(
+
+        125deg,
+
+        #bd9354,
+
+        #f4e0a6,
+
+        #c49b59
+
+    );
+
+    text-align: center;
+
+    color: #79502e;
+
+    font-family: var(--memory-en);
+
+}
+
+.memory-golden-ticket strong {
+
+    display: block;
+
+    font-size: 11cqw;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+}
+
+.memory-golden-star {
+
+    font-size: 20cqw;
+
+    line-height: 1.3;
+
+}
+
+.memory-golden-ticket small {
+
+    font-size: 5cqw;
+
+}
+
+
+/* =========================================
+   15. 이동하는 티켓
+========================================= */
+
+.memory-flying-ticket {
+
+    position: fixed !important;
+
+    z-index: 999;
+
+    pointer-events: none;
+
+    margin: 0 !important;
+
+    transform-origin: top left;
+
+}
+
+
+/* =========================================
+   16. 모바일 반응형
+========================================= */
+
+@media (max-width: 800px) {
+
+    #memory-archive {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+    }
+
+    .memory-machine {
+
+        max-width: 280px;
+
+    }
+
+    .memory-output {
+
+        max-width: 340px;
+
+    }
+
+    .memory-passport-area {
+
+        max-width: 650px;
+
+        margin: auto;
+
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .memory-passport-label {
+
+        font-size: 21px;
+
+    }
+
+    .memory-controls {
+
+        font-size: 17px;
+
+        gap: 6px;
+
+    }
+
+    .memory-page-description {
+
+        font-size: 5.5cqw;
+
+    }
+
+    .memory-controls button {
+
+        min-height: 38px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #memory-archive *,
+    #memory-archive *::before,
+    #memory-archive *::after {
+
+        animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* =========================================
+   기존 코드와 충돌하지 않도록
+   독립적인 함수 내부에서 실행
+========================================= */
+
+(() => {
+
+    const archive =
+        document.getElementById("archive");
+
+    if (!archive) return;
+
+    const oldTicketList =
+        archive.querySelector(".ticket-list");
+
+    if (!oldTicketList) {
+
+        console.error(
+            "기존 ticket-list 영역을 찾을 수 없습니다."
+        );
+
+        return;
+
+    }
+
+
+    /* =====================================
+       01. 기존 티켓 목록 교체
+    ===================================== */
+
+    oldTicketList.outerHTML = `
+
+        <div id="memory-archive">
+
+            <div class="memory-machine-area">
+
+                <div class="memory-machine">
+
+                    <img
+                        id="memory-machine-image"
+                        class="memory-machine-image"
+                        alt="픽셀아트 티켓 발권기"
+                    >
+
+                    <div class="memory-screen">
+
+                        <small>
+                            MEMORY ARCHIVE
+                        </small>
+
+                        <strong id="memory-count">
+                            00/06
+                        </strong>
+
+                        <span id="memory-machine-status">
+                            READY TO ISSUE
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="memory-year-button"
+                        id="memory-issue"
+                        aria-label="2026년 티켓 발급">
+
+                        2026
+
+                    </button>
+
+                </div>
+
+                <div
+                    class="memory-output"
+                    id="memory-output">
+                </div>
+
+                <button
+                    class="memory-collect-button"
+                    id="memory-collect"
+                    hidden>
+
+                    ✦ 기억함에 기록하기 →
+
+                </button>
+
+                <p
+                    class="memory-instructions"
+                    id="memory-instructions"
+                    aria-live="polite">
+
+                    2026 버튼을 눌러주세요.
+
+                </p>
+
+            </div>
+
+
+            <div class="memory-passport-area">
+
+                <div class="memory-passport-label">
+
+                    THE MEMORY PASSPORT
+
+                </div>
+
+                <div class="memory-book-desk">
+
+                    <div
+                        id="memory-book"
+                        class="memory-book closed">
+
+                        <div class="memory-book-base">
+                        </div>
+
+                        <div
+                            class="memory-page left"
+                            id="memory-left">
+                        </div>
+
+                        <div
+                            class="memory-page right"
+                            id="memory-right">
+                        </div>
+
+                        <div class="memory-binding">
+                        </div>
+
+                        <button
+                            class="memory-page-hit left"
+                            id="memory-left-hit"
+                            aria-label="이전 책장">
+                        </button>
+
+                        <button
+                            class="memory-page-hit right"
+                            id="memory-right-hit"
+                            aria-label="다음 책장">
+                        </button>
+
+                        <div
+                            class="memory-leaf"
+                            id="memory-leaf"
+                            hidden>
+
+                            <div
+                                class="memory-leaf-face"
+                                id="memory-leaf-front">
+                            </div>
+
+                            <div
+                                class="memory-leaf-face memory-leaf-back"
+                                id="memory-leaf-back">
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="memory-leaf memory-cover-leaf"
+                            id="memory-cover-leaf">
+
+                            <button
+                                class="memory-cover"
+                                id="memory-cover"
+                                aria-label="기억 여권 펼치기">
+
+                                <span class="memory-cover-title">
+
+                                    MEMORY<br>
+                                    PASSPORT
+
+                                </span>
+
+                                <span class="memory-cover-year">
+
+                                    2026
+
+                                </span>
+
+                                <span class="memory-cover-note">
+
+                                    OPEN TO DISCOVER
+
+                                </span>
+
+                            </button>
+
+                            <div
+                                class="memory-leaf-face memory-leaf-back">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="memory-controls">
+
+                    <button id="memory-prev"
+                            aria-label="이전 페이지">
+
+                        ◀
+
+                    </button>
+
+                    <span id="memory-page-label">
+
+                        COVER
+
+                    </span>
+
+                    <button id="memory-next"
+                            aria-label="다음 페이지">
+
+                        ▶
+
+                    </button>
+
+                    <button id="memory-close"
+                            aria-label="여권 닫기">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+                <p
+                    class="memory-book-hint"
+                    id="memory-book-hint">
+
+                    여권 표지를 클릭해 보세요.
+
+                </p>
+
+                <div
+                    class="memory-progress-label"
+                    id="memory-progress-label">
+
+                    0 / 6 MEMORIES COLLECTED
+
+                </div>
+
+                <div class="memory-progress">
+
+                    <div id="memory-progress-bar">
+                    </div>
+
+                </div>
+
+                <button
+                    class="memory-reset"
+                    id="memory-reset">
+
+                    RESET PASSPORT
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    const $ = id =>
+        document.getElementById(id);
+
+    const root = $("memory-archive");
+
+    const reduceMotion =
+        matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+    const wait = ms =>
+        new Promise(resolve =>
+
+            setTimeout(
+                resolve,
+                reduceMotion ? 0 : ms
+            )
+
+        );
+
+
+    /* 기존 제목 아래 설명 변경 */
+
+    const archiveDescription =
+        archive.querySelector(
+            ".section-description"
+        );
+
+    if (archiveDescription) {
+
+        archiveDescription.textContent =
+
+            "지나온 장면을 한 장씩 발급받고, 한 페이지씩 기록해 보세요.";
+
+    }
+
+
+    /* =====================================
+       02. 이미지 파일 경로 설정
+
+       PNG가 없으면 WebP 파일도 확인
+       하이픈과 언더바 파일명 모두 지원
+    ===================================== */
+
+    const assets = {};
+
+    const assetNames = [
+
+        "ticket-machine",
+
+        "ticket-front",
+
+        "ticket-back",
+
+        "passport-cover",
+
+        "passport-page",
+
+        "passport-back"
+
+    ];
+
+    function findImage(name) {
+
+        const underscoreName =
+            name.replace(/-/g, "_");
+
+        const candidates = [
+
+            "./" + name + ".png",
+
+            "./" + name + ".webp",
+
+            "./" + underscoreName + ".png",
+
+            "./" + underscoreName + ".webp",
+
+            "./" + name + ".png.png",
+
+            "./" + name + ".webp.png"
+
+        ];
+
+        return new Promise(resolve => {
+
+            let index = 0;
+
+            function tryNext() {
+
+                if (index >= candidates.length) {
+
+                    console.warn(
+                        "이미지 파일 없음:",
+                        name
+                    );
+
+                    resolve(null);
+
+                    return;
+
+                }
+
+                const path = candidates[index++];
+
+                const image = new Image();
+
+                image.onload = () => {
+                    resolve(path);
+                };
+
+                image.onerror = tryNext;
+
+                image.src = path;
+
+            }
+
+            tryNext();
+
+        });
+
+    }
+
+
+    /* =====================================
+       03. 여섯 가지 활동
+    ===================================== */
+
+    const memories = [
+
+        {
+
+            name: "AI융합개론 팀플",
+
+            category: "FIRST PROJECT",
+
+            description:
+                "수정이들을 위한 수강신청 및 티켓팅 사이트를 제작했다.",
+
+            color: "#506a85",
+
+            art: "computer"
+
+        },
+
+        {
+
+            name: "IT 경진대회",
+
+            category: "GAME DEVELOPMENT",
+
+            description:
+                "BUFF UP! Diet — 1학년 동기들과 식단 관리에 동기를 부여하는 게임을 제작했다.",
+
+            color: "#416451",
+
+            art: "game"
+
+        },
+
+        {
+
+            name: "2026 청년인생설계학교",
+
+            category: "SELF DISCOVERY",
+
+            description:
+                "나 자신을 알아가고, 나를 표현하는 방법을 배웠다.",
+
+            color: "#a17d65",
+
+            art: "journal"
+
+        },
+
+        {
+
+            name: "Google Analytics 4",
+
+            category: "DATA ANALYTICS",
+
+            description:
+                "비교과 활동을 통해 데이터 분석 기초 교육을 받고 자격증을 취득했다.",
+
+            color: "#ac7637",
+
+            art: "chart"
+
+        },
+
+        {
+
+            name: "RCY 봉사 동아리 활동",
+
+            category: "VOLUNTEERING",
+
+            description:
+                "다양한 활동을 통해 여러 분야의 사람들을 만나고 봉사의 보람을 느꼈다.",
+
+            color: "#93414e",
+
+            art: "heart"
+
+        },
+
+        {
+
+            name: "성장통 멘토링",
+
+            category: "GROWTH & MENTORING",
+
+            description:
+                "멋진 선배님을 만나 Git과 GitHub 활용 방법, 학교생활 꿀팁을 배웠다.",
+
+            color: "#766184",
+
+            art: "mentoring"
+
+        }
+
+    ];
+
+
+    /* =====================================
+       04. 픽셀아트 일러스트
+    ===================================== */
+
+    const icons = {
+
+        computer: `
+
+            <rect x="2" y="3"
+                width="28" height="23"
+                fill="#43586c"/>
+
+            <rect x="5" y="6"
+                width="22" height="16"
+                fill="#c8d9d8"/>
+
+            <rect x="5" y="6"
+                width="22" height="4"
+                fill="#839cb4"/>
+
+            <rect x="8" y="13"
+                width="8" height="7"
+                fill="#9bb5c9"/>
+
+            <path
+                d="M18 13H24V15H18Z
+                   M18 18H24V20H18Z"
+                fill="#506a85"/>
+
+            <path
+                d="M13 26H19V29H26V32
+                   H6V29H13Z"
+                fill="#987b55"/>
+
+        `,
+
+        game: `
+
+            <path
+                d="M3 10H7V6H25V10H29
+                   V25H25V29H21V23H11
+                   V29H7V25H3Z"
+                fill="#344c3b"/>
+
+            <path
+                d="M5 10H27V23H21V20H11
+                   V23H5Z"
+                fill="#a6bc88"/>
+
+            <path
+                d="M10 11H13V14H16V17H13
+                   V20H10V17H7V14H10Z"
+                fill="#344c3b"/>
+
+            <rect x="21" y="11"
+                width="4" height="4"
+                fill="#ad5455"/>
+
+            <rect x="23" y="17"
+                width="4" height="4"
+                fill="#ceab62"/>
+
+        `,
+
+        journal: `
+
+            <rect x="4" y="5"
+                width="24" height="27"
+                fill="#76503c"/>
+
+            <rect x="7" y="7"
+                width="18" height="22"
+                fill="#dac4a7"/>
+
+            <path
+                d="M11 13H21V16H11Z
+                   M11 19H19V21H11Z
+                   M11 25H16V27H11Z"
+                fill="#9f8066"/>
+
+            <path
+                d="M23 2H27V6H31V10H27
+                   V14H23V10H19V6H23Z"
+                fill="#cf9c48"/>
+
+        `,
+
+        chart: `
+
+            <rect x="2" y="28"
+                width="29" height="2"
+                fill="#866342"/>
+
+            <rect x="4" y="19"
+                width="6" height="9"
+                fill="#e3bc7a"/>
+
+            <rect x="13" y="11"
+                width="6" height="17"
+                fill="#dfa14b"/>
+
+            <rect x="22" y="3"
+                width="7" height="25"
+                fill="#ac7637"/>
+
+        `,
+
+        heart: `
+
+            <path
+                d="M3 5H12V8H20V5H29V8H32
+                   V17H28V21H24V25H20V29H12
+                   V25H8V21H4V17H0V8H3Z"
+                fill="#93414e"/>
+
+            <path
+                d="M4 8H10V10H7V15H3V10H4Z"
+                fill="#e3a6a1"/>
+
+            <path
+                d="M14 10H18V15H23V19H18
+                   V24H14V19H9V15H14Z"
+                fill="#f7e7c9"/>
+
+        `,
+
+        mentoring: `
+
+            <rect x="3" y="1"
+                width="26" height="30"
+                fill="#766184"/>
+
+            <rect x="6" y="4"
+                width="20" height="24"
+                fill="#e0d2b8"/>
+
+            <path
+                d="M12 8V22H22
+                   M12 14H21V9"
+                stroke="#766184"
+                stroke-width="2"
+                fill="none"/>
+
+            <rect x="10" y="6"
+                width="4" height="4"
+                fill="#766184"/>
+
+            <rect x="19" y="7"
+                width="4" height="4"
+                fill="#766184"/>
+
+            <rect x="20" y="20"
+                width="4" height="4"
+                fill="#766184"/>
+
+            <path
+                d="M25 22H28V25H31V28H28
+                   V31H25V28H22V25H25Z"
+                fill="#cfab61"/>
+
+        `
+
+    };
+
+    function pixelIcon(name) {
+
+        return `
+
+            <svg
+                viewBox="0 0 32 32"
+                shape-rendering="crispEdges"
+                aria-hidden="true">
+
+                ${icons[name] || icons.computer}
+
+            </svg>
+
+        `;
+
+    }
+
+
+    /* =====================================
+       05. 상태 및 수집 기록
+    ===================================== */
+
+    const STORAGE_KEY =
+        "narim-memory-passport-2026";
+
+    let collected = 0;
+
+    try {
+
+        const saved = Number(
+            localStorage.getItem(STORAGE_KEY)
+        );
+
+        if (Number.isInteger(saved)) {
+
+            collected = Math.max(
+                0,
+                Math.min(6, saved)
+            );
+
+        }
+
+    } catch (error) {}
+
+    let currentTicket = -1;
+
+    let ticketFlipped = false;
+
+    let currentSpread = 0;
+
+    let bookOpened = false;
+
+    let machineBusy = false;
+
+    let bookBusy = false;
+
+    let initialized = false;
+
+
+    function saveProgress() {
+
+        try {
+
+            localStorage.setItem(
+
+                STORAGE_KEY,
+
+                String(collected)
+
+            );
+
+        } catch (error) {}
+
+    }
+
+    function number3(value) {
+
+        return String(value).padStart(3, "0");
+
+    }
+
+    function number2(value) {
+
+        return String(value).padStart(2, "0");
+
+    }
+
+
+    /* =====================================
+       06. 티켓 앞면과 뒷면 생성
+    ===================================== */
+
+    function paperImage(name) {
+
+        if (!assets[name]) {
+
+            return `
+
+                <img
+                    class="memory-ticket-paper asset-missing"
+                    alt=""
+                >
+
+            `;
+
+        }
+
+        return `
+
+            <img
+                class="memory-ticket-paper"
+                src="${assets[name]}"
+                alt=""
+                draggable="false"
+            >
+
+        `;
+
+    }
+
+    function ticketFront(index) {
+
+        const item = memories[index];
+
+        const no = number3(index + 1);
+
+        return `
+
+            <span class="memory-face">
+
+                ${paperImage("ticket-front")}
+
+                <span class="memory-art">
+
+                    ${pixelIcon(item.art)}
+
+                </span>
+
+                <span class="memory-ticket-year">
+
+                    2026 · NO. ${no}
+
+                </span>
+
+                <span class="memory-ticket-name">
+
+                    ${item.name}
+
+                </span>
+
+                <span
+                    class="memory-ticket-category"
+                    style="color:${item.color}">
+
+                    ${item.category}
+
+                </span>
+
+                <span class="memory-ticket-stub">
+
+                    <span>ADMIT</span>
+
+                    <span>ONE</span>
+
+                    <span class="memory-barcode">
+                    </span>
+
+                    <span>${no}</span>
+
+                </span>
+
+            </span>
+
+        `;
+
+    }
+
+    function ticketBack(index) {
+
+        return `
+
+            <span class="memory-face memory-face-back">
+
+                ${paperImage("ticket-back")}
+
+                <span class="memory-back-text">
+
+                    <small>
+
+                        THE STORY BEHIND
+
+                    </small>
+
+                    <p>
+
+                        ${memories[index].description}
+
+                    </p>
+
+                    <small>
+
+                        A LITTLE PIECE OF 2026.
+
+                    </small>
+
+                </span>
+
+            </span>
+
+        `;
+
+    }
+
+
+    /* =====================================
+       07. 여권 페이지 내용
+    ===================================== */
+
+    function pageContent(index) {
+
+        let content = "";
+
+        if (index === 6) {
+
+            content = `
+
+                <div class="memory-page-heading">
+
+                    SECRET MEMORY
+
+                </div>
+
+                <div class="memory-golden-ticket">
+
+                    <div class="memory-golden-star">
+
+                        ✦
+
+                    </div>
+
+                    <strong>
+
+                        The Next Act.
+
+                    </strong>
+
+                    <small>
+
+                        GOLDEN TICKET · 007
+
+                    </small>
+
+                </div>
+
+                <p class="memory-page-description">
+
+                    😊
+
+                </p>
+
+            `;
+
+        } else if (index === 7) {
+
+            content = `
+
+                <div class="memory-page-heading">
+
+                    2027 · TO BE CONTINUED
+
+                </div>
+
+                <div class="memory-empty">
+
+                    <span class="memory-empty-star">
+
+                        ✧
+
+                    </span>
+
+                    A NEW BEGINNING
+
+                </div>
+
+                <p class="memory-page-description">
+
+                    아직 쓰이지 않은 나의 이야기.
+
+                    <br><br>
+
+                    The Show Must Go On.
+
+                </p>
+
+            `;
+
+        } else if (index < collected) {
+
+            content = `
+
+                <div class="memory-page-heading">
+
+                    2026 · MEMORY ${number3(index + 1)}
+
+                </div>
+
+                <div class="memory-book-ticket">
+
+                    ${ticketFront(index)}
+
+                </div>
+
+                <p class="memory-page-description">
+
+                    ${memories[index].description}
+
+                </p>
+
+                <span class="memory-stamp">
+
+                    ADMITTED
+
+                </span>
+
+            `;
+
+        } else {
+
+            content = `
+
+                <div class="memory-page-heading">
+
+                    2026 · MEMORY ${number3(index + 1)}
+
+                </div>
+
+                <div class="memory-empty">
+
+                    <span class="memory-empty-star">
+
+                        ✧
+
+                    </span>
+
+                    WAITING FOR YOUR TICKET
+
+                </div>
+
+                <p class="memory-empty-text">
+
+                    아직 기록되지 않은 이야기.
+
+                </p>
+
+            `;
+
+        }
+
+        return `
+
+            <div class="memory-page-inner">
+
+                ${content}
+
+                <div class="memory-page-number">
+
+                    ${number2(index + 1)}
+
+                </div>
+
+            </div>
+
+            <span class="memory-page-corner">
+            </span>
+
+        `;
+
+    }
+
+
+    /* =====================================
+       08. 여권 화면 업데이트
+    ===================================== */
+
+    function maxSpread() {
+
+        return collected === 6 ? 3 : 2;
+
+    }
+
+    function renderBook() {
+
+        $("memory-left").innerHTML =
+
+            pageContent(currentSpread * 2);
+
+        $("memory-right").innerHTML =
+
+            pageContent(currentSpread * 2 + 1);
+
+        $("memory-page-label").textContent =
+
+            bookOpened
+
+                ? "PAGE " +
+                    number2(currentSpread * 2 + 1) +
+                    " — " +
+                    number2(currentSpread * 2 + 2)
+
+                : "COVER";
+
+        updateButtons();
+
+    }
+
+    function updateButtons() {
+
+        const locked =
+
+            machineBusy || bookBusy || !initialized;
+
+        $("memory-issue").disabled =
+
+            locked ||
+            currentTicket !== -1 ||
+            collected === 6;
+
+        $("memory-cover").disabled = locked;
+
+        $("memory-prev").disabled =
+
+            locked ||
+            !bookOpened ||
+            currentSpread === 0;
+
+        $("memory-next").disabled =
+
+            locked ||
+            (
+                bookOpened &&
+                currentSpread >= maxSpread()
+            );
+
+        $("memory-left-hit").disabled =
+
+            locked ||
+            !bookOpened ||
+            currentSpread === 0;
+
+        $("memory-right-hit").disabled =
+
+            locked ||
+            !bookOpened ||
+            currentSpread >= maxSpread();
+
+        $("memory-close").disabled =
+
+            locked || !bookOpened;
+
+        $("memory-reset").disabled = locked;
+
+    }
+
+    function syncProgress() {
+
+        $("memory-count").textContent =
+
+            number2(collected) + "/06";
+
+        $("memory-progress-label").textContent =
+
+            collected + " / 6 MEMORIES COLLECTED";
+
+        $("memory-progress-bar").style.width =
+
+            collected / 6 * 100 + "%";
+
+        updateButtons();
+
+    }
+
+
+    /* =====================================
+       09. 책 표지 열기
+    ===================================== */
+
+    async function openBook() {
+
+        if (bookOpened || bookBusy) return;
+
+        bookBusy = true;
+
+        bookOpened = true;
+
+        $("memory-book").classList.remove(
+            "closed"
+        );
+
+        $("memory-cover-leaf").classList.add(
+            "turned"
+        );
+
+        $("memory-book-hint").textContent =
+
+            "책장을 클릭하면 다음 장으로 넘어갑니다.";
+
+        renderBook();
+
+        await wait(1050);
+
+        $("memory-cover-leaf").hidden = true;
+
+        bookBusy = false;
+
+        updateButtons();
+
+    }
+
+
+    /* =====================================
+       10. 실제 3D 책장 넘김
+    ===================================== */
+
+    async function turnPage(direction) {
+
+        const target =
+            currentSpread + direction;
+
+        if (
+
+            !bookOpened ||
+
+            bookBusy ||
+
+            target < 0 ||
+
+            target > maxSpread()
+
+        ) return;
+
+        bookBusy = true;
+
+        updateButtons();
+
+        const leaf = $("memory-leaf");
+
+        leaf.style.transition = "none";
+
+        leaf.hidden = false;
+
+        if (direction === 1) {
+
+            /* 오른쪽 책장을 왼쪽으로 */
+
+            leaf.classList.remove("turned");
+
+            $("memory-leaf-front").innerHTML =
+
+                pageContent(
+                    currentSpread * 2 + 1
+                );
+
+            $("memory-leaf-back").innerHTML =
+
+                pageContent(target * 2);
+
+            $("memory-right").innerHTML =
+
+                pageContent(target * 2 + 1);
+
+        } else {
+
+            /* 왼쪽 책장을 오른쪽으로 */
+
+            leaf.classList.add("turned");
+
+            $("memory-leaf-front").innerHTML =
+
+                pageContent(target * 2 + 1);
+
+            $("memory-leaf-back").innerHTML =
+
+                pageContent(currentSpread * 2);
+
+            $("memory-left").innerHTML =
+
+                pageContent(target * 2);
+
+        }
+
+        void leaf.offsetWidth;
+
+        leaf.style.transition = "";
+
+        leaf.classList.toggle(
+
+            "turned",
+
+            direction === 1
+
+        );
+
+        await wait(1050);
+
+        currentSpread = target;
+
+        leaf.hidden = true;
+
+        bookBusy = false;
+
+        renderBook();
+
+    }
+
+
+    /* =====================================
+       11. 책 덮기
+    ===================================== */
+
+    async function closeBook() {
+
+        if (
+
+            !bookOpened ||
+
+            bookBusy ||
+
+            machineBusy
+
+        ) return;
+
+        bookBusy = true;
+
+        currentSpread = 0;
+
+        renderBook();
+
+        const cover = $("memory-cover-leaf");
+
+        cover.hidden = false;
+
+        void cover.offsetWidth;
+
+        cover.classList.remove("turned");
+
+        $("memory-book").classList.add(
+            "closed"
+        );
+
+        bookOpened = false;
+
+        await wait(1050);
+
+        bookBusy = false;
+
+        $("memory-book-hint").textContent =
+
+            "표지를 클릭해 보세요.";
+
+        renderBook();
+
+    }
+
+
+    $("memory-cover").onclick = () => {
+
+        if (!machineBusy) openBook();
+
+    };
+
+    $("memory-prev").onclick = () => {
+
+        if (!machineBusy) turnPage(-1);
+
+    };
+
+    $("memory-next").onclick = () => {
+
+        if (machineBusy) return;
+
+        if (!bookOpened) {
+
+            openBook();
+
+        } else {
+
+            turnPage(1);
+
+        }
+
+    };
+
+    $("memory-left-hit").onclick = () => {
+
+        if (!machineBusy) turnPage(-1);
+
+    };
+
+    $("memory-right-hit").onclick = () => {
+
+        if (!machineBusy) turnPage(1);
+
+    };
+
+    $("memory-close").onclick = closeBook;
+
+
+    /* 방향키로도 페이지 이동 */
+
+    $("memory-book").addEventListener(
+        "keydown",
+
+        event => {
+
+            if (machineBusy) return;
+
+            if (event.key === "ArrowRight") {
+
+                event.preventDefault();
+
+                if (bookOpened) {
+
+                    turnPage(1);
+
+                } else {
+
+                    openBook();
+
+                }
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                event.preventDefault();
+
+                turnPage(-1);
+
+            }
+
+        }
+    );
+
+
+    /* =====================================
+       12. 2026 버튼 — 티켓 발권
+    ===================================== */
+
+    async function issueTicket() {
+
+        if (
+
+            !initialized ||
+
+            machineBusy ||
+
+            bookBusy ||
+
+            currentTicket !== -1 ||
+
+            collected === 6
+
+        ) return;
+
+        machineBusy = true;
+
+        currentTicket = collected;
+
+        ticketFlipped = false;
+
+        $("memory-collect").hidden = true;
+
+        $("memory-machine-status").textContent =
+
+            "PRINTING...";
+
+        $("memory-instructions").textContent =
+
+            "티켓을 출력하고 있습니다.";
+
+        updateButtons();
+
+        const wrapper =
+            document.createElement("div");
+
+        wrapper.className = "memory-print";
+
+        const ticket =
+            document.createElement("button");
+
+        ticket.className = "memory-ticket";
+
+        ticket.setAttribute(
+
+            "aria-label",
+
+            memories[currentTicket].name +
+            " 티켓 뒤집기"
+
+        );
+
+        ticket.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        ticket.innerHTML =
+
+            ticketFront(currentTicket) +
+
+            ticketBack(currentTicket);
+
+        wrapper.appendChild(ticket);
+
+        $("memory-output").replaceChildren(
+
+            wrapper
+
+        );
+
+        await wait(1250);
+
+        machineBusy = false;
+
+        $("memory-machine-status").textContent =
+
+            "TICKET ISSUED";
+
+        $("memory-instructions").textContent =
+
+            "① 티켓을 클릭해 뒷면을 확인하세요.";
+
+        updateButtons();
+
+
+        /* 티켓 클릭 시 뒤집기 */
+
+        ticket.onclick = () => {
+
+            if (machineBusy) return;
+
+            ticketFlipped = !ticketFlipped;
+
+            ticket.classList.toggle(
+
+                "flipped",
+
+                ticketFlipped
+
+            );
+
+            ticket.setAttribute(
+
+                "aria-pressed",
+
+                String(ticketFlipped)
+
+            );
+
+            $("memory-collect").hidden =
+
+                !ticketFlipped;
+
+            $("memory-instructions").textContent =
+
+                ticketFlipped
+
+                    ? "② 위의 버튼을 눌러 기록하세요."
+
+                    : "① 티켓을 클릭해 뒷면을 확인하세요.";
+
+        };
+
+    }
+
+    $("memory-issue").onclick = issueTicket;
+
+
+    /* =====================================
+       13. 티켓을 기억함에 기록
+    ===================================== */
+
+    async function collectTicket() {
+
+        if (
+
+            machineBusy ||
+
+            bookBusy ||
+
+            currentTicket < 0 ||
+
+            !ticketFlipped
+
+        ) return;
+
+        machineBusy = true;
+
+        const index = currentTicket;
+
+        $("memory-collect").hidden = true;
+
+        $("memory-instructions").textContent =
+
+            "기억함에 티켓을 기록하고 있습니다.";
+
+        updateButtons();
+
+
+        /* 책이 닫혀 있다면 자동으로 열기 */
+
+        if (!bookOpened) {
+
+            await openBook();
+
+        }
+
+
+        /* 해당 페이지까지 자동 이동 */
+
+        const targetSpread =
+
+            Math.floor(index / 2);
+
+        while (currentSpread !== targetSpread) {
+
+            const previous = currentSpread;
+
+            await turnPage(
+
+                currentSpread < targetSpread
+
+                    ? 1
+
+                    : -1
+
+            );
+
+            if (previous === currentSpread) {
+
+                break;
+
+            }
+
+        }
+
+
+        /* 티켓의 시작 위치와 목표 위치 */
+
+        const original =
+            $("memory-output")
+                .querySelector(".memory-ticket");
+
+        const targetPage =
+
+            index % 2 === 0
+
+                ? $("memory-left")
+
+                : $("memory-right");
+
+        const placeholder =
+
+            targetPage.querySelector(".memory-empty");
+
+
+        /* 티켓이 실제 여권으로 이동하는 애니메이션 */
+
+        if (
+
+            original &&
+
+            placeholder &&
+
+            !reduceMotion &&
+
+            typeof original.animate === "function"
+
+        ) {
+
+            const start =
+                original.getBoundingClientRect();
+
+            const end =
+                placeholder.getBoundingClientRect();
+
+            const flying =
+                document.createElement("div");
+
+            flying.className =
+
+                "memory-book-ticket memory-flying-ticket";
+
+            flying.innerHTML = ticketFront(index);
+
+            Object.assign(flying.style, {
+
+                top: start.top + "px",
+
+                left: start.left + "px",
+
+                width: start.width + "px",
+
+                height: start.height + "px",
+
+                transform: "none"
+
+            });
+
+            document.body.appendChild(flying);
+
+            $("memory-output").style.visibility =
+
+                "hidden";
+
+            const scale =
+                end.width / start.width;
+
+            const animation = flying.animate(
+
+                [
+
+                    {
+
+                        transform:
+
+                            "translate(0,0) scale(1)"
+
+                    },
+
+                    {
+
+                        transform:
+
+                            "translate(" +
+
+                            (end.left - start.left) +
+
+                            "px," +
+
+                            (end.top - start.top - 15) +
+
+                            "px) rotate(-7deg) scale(" +
+
+                            scale + ")",
+
+                        offset: .8
+
+                    },
+
+                    {
+
+                        transform:
+
+                            "translate(" +
+
+                            (end.left - start.left) +
+
+                            "px," +
+
+                            (end.top - start.top) +
+
+                            "px) rotate(-3deg) scale(" +
+
+                            scale + ")"
+
+                    }
+
+                ],
+
+                {
+
+                    duration: 850,
+
+                    easing: "cubic-bezier(.2,.7,.3,1)",
+
+                    fill: "forwards"
+
+                }
+
+            );
+
+            try {
+
+                await animation.finished;
+
+            } catch (error) {}
+
+            flying.remove();
+
+        }
+
+
+        /* 실제 수집 기록 저장 */
+
+        collected = index + 1;
+
+        currentTicket = -1;
+
+        ticketFlipped = false;
+
+        saveProgress();
+
+        $("memory-output").replaceChildren();
+
+        $("memory-output").style.visibility =
+
+            "visible";
+
+        renderBook();
+
+
+        /* 관람 완료 도장 효과 */
+
+        const stamp = targetPage.querySelector(
+
+            ".memory-stamp"
+
+        );
+
+        if (stamp) {
+
+            stamp.classList.add("fresh");
+
+        }
+
+        await wait(450);
+
+        machineBusy = false;
+
+        syncProgress();
+
+        if (collected === 6) {
+
+            $("memory-machine-status").textContent =
+
+                "ARCHIVE COMPLETE";
+
+            $("memory-instructions").textContent =
+
+                "✦ 모든 기억을 수집했습니다!";
+
+            $("memory-book-hint").textContent =
+
+                "마지막 책장을 넘겨 골든 티켓을 확인하세요.";
+
+        } else {
+
+            $("memory-machine-status").textContent =
+
+                "READY TO ISSUE";
+
+            $("memory-instructions").textContent =
+
+                "기록 완료! 2026 버튼을 눌러 다음 티켓을 발급받으세요.";
+
+        }
+
+    }
+
+    $("memory-collect").onclick = collectTicket;
+
+
+    /* =====================================
+       14. 기록 초기화
+    ===================================== */
+
+    $("memory-reset").onclick = async () => {
+
+        if (machineBusy || bookBusy) return;
+
+        if (!confirm(
+
+            "수집한 모든 티켓을 초기화하시겠습니까?"
+
+        )) return;
+
+        if (bookOpened) {
+
+            await closeBook();
+
+        }
+
+        collected = 0;
+
+        currentSpread = 0;
+
+        currentTicket = -1;
+
+        ticketFlipped = false;
+
+        $("memory-output").replaceChildren();
+
+        $("memory-collect").hidden = true;
+
+        $("memory-machine-status").textContent =
+
+            "READY TO ISSUE";
+
+        $("memory-instructions").textContent =
+
+            "2026 버튼을 눌러주세요.";
+
+        saveProgress();
+
+        renderBook();
+
+        syncProgress();
+
+    };
+
+
+    /* =====================================
+       15. 이미지 로드 및 초기화
+    ===================================== */
+
+    async function initialize() {
+
+        updateButtons();
+
+        await Promise.all(
+
+            assetNames.map(async name => {
+
+                assets[name] =
+                    await findImage(name);
+
+            })
+
+        );
+
+        const machineImage =
+
+            $("memory-machine-image");
+
+        if (assets["ticket-machine"]) {
+
+            machineImage.src =
+
+                assets["ticket-machine"];
+
+        } else {
+
+            machineImage.alt =
+
+                "ticket-machine.png 파일을 찾을 수 없습니다.";
+
+        }
+
+
+        /* 여권 이미지 연결 */
+
+        [
+
+            "passport-cover",
+
+            "passport-page",
+
+            "passport-back"
+
+        ].forEach(name => {
+
+            root.style.setProperty(
+
+                "--" + name + "-image",
+
+                assets[name]
+
+                    ? `url("${assets[name]}")`
+
+                    : "none"
+
+            );
+
+        });
+
+        initialized = true;
+
+        renderBook();
+
+        syncProgress();
+
+        const missing = assetNames.filter(
+
+            name => !assets[name]
+
+        );
+
+        if (missing.length) {
+
+            $("memory-instructions").textContent =
+
+                "이미지 파일 확인 필요: " +
+
+                missing.join(", ");
+
+        } else if (collected === 6) {
+
+            $("memory-machine-status").textContent =
+
+                "ARCHIVE COMPLETE";
+
+            $("memory-instructions").textContent =
+
+                "기억 여권에서 2026년의 기록을 확인하세요.";
+
+        }
+
+    }
+
+    initialize();
+
+})();
 
 </script>
 
